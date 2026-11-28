@@ -1,0 +1,269 @@
+# Strategy Bank — general problem-solving methods that work across grades and subjects.
+# Authoring note: inside block scalars (|) write LaTeX with a single backslash: $\frac{a}{b}$.
+# Original content written for MathPath.
+
+strategies:
+  - id: known-unknown
+    name: "Identify known and unknown quantities"
+    icon: "🔍"
+    summary: "Before calculating, list what you know, what you want, and how they might connect."
+    what: |
+      Read the problem slowly and sort the information into **knowns** (given numbers and facts), **unknowns** (what you are asked to find), and **conditions** (rules that connect them). Give each unknown a name — a word or a letter.
+    when:
+      - "At the start of every multistep problem."
+      - "When a problem has many numbers and you are not sure which ones matter."
+      - "When you feel stuck — often a known fact has been overlooked."
+    why: |
+      A plan is a bridge from the knowns to the unknown. You cannot build a bridge until you know where both ends are. Writing the unknown down also stops you from answering a different question from the one asked.
+    examples:
+      - problem: "A recipe uses 3 eggs for 12 muffins. How many eggs are needed for 30 muffins?"
+        solution: |
+          **Known:** 3 eggs ↔ 12 muffins; we want 30 muffins. **Unknown:** eggs for 30 muffins. **Condition:** eggs and muffins are proportional.
+          Plan: find eggs per muffin, $3 \div 12 = 0.25$, then multiply: $0.25 \times 30 = 7.5$ eggs.
+    skills: [unit-rate, ratio-tape-diagram, mean-and-sums]
+
+  - id: translate-equation
+    name: "Translate words into an equation"
+    icon: "✍️"
+    summary: "Turn each phrase of a word problem into mathematical symbols, then solve."
+    what: |
+      Choose a variable for the unknown, then translate the problem sentence by sentence: “is” often becomes $=$, “more than” becomes $+$, “times” or “of” becomes $\times$, “at most” becomes $\le$.
+    when:
+      - "A word problem describes a relationship between an unknown and known quantities."
+      - "Guess-and-check would take too long or the numbers are awkward."
+    why: |
+      An equation captures *all* the conditions at once. Once it is written, the algebra rules guarantee that every solving step keeps the same solutions.
+    examples:
+      - problem: "Five more than twice a number is 23. Find the number."
+        solution: |
+          Let $n$ be the number. “Twice a number” is $2n$; “five more than” gives $2n + 5$; “is 23” gives $2n + 5 = 23$. Then $2n = 18$, so $n = 9$. Check: $2(9)+5 = 23$ ✓.
+    skills: [two-step-equations, linear-inequality-context, systems-linear, writing-linear-equations]
+
+  - id: draw-diagram
+    name: "Draw a diagram"
+    icon: "📐"
+    summary: "Sketch the situation — a picture often reveals the relationship you need."
+    what: |
+      Represent the problem with a sketch, tape diagram, number line, table or coordinate grid. Label it with every known quantity and mark the unknown with a question mark.
+    when:
+      - "Any geometry problem."
+      - "Ratio and part–whole problems (tape diagrams)."
+      - "Motion, sharing and comparison problems."
+    why: |
+      Our visual system finds patterns quickly. A good diagram turns hidden relationships (such as a right angle, or “5 parts versus 3 parts”) into something you can *see*.
+    examples:
+      - problem: "Boys and girls in a club are in the ratio 2:3 and there are 40 members. How many girls?"
+        solution: |
+          Draw a tape with 2 boxes for boys and 3 boxes for girls: 5 equal boxes in total. $40 \div 5 = 8$ members per box, so girls $= 3 \times 8 = 24$.
+    skills: [ratio-tape-diagram, area-composite, pythagorean-theorem, coordinate-distance]
+
+  - id: auxiliary-line
+    name: "Construct an auxiliary line"
+    icon: "➖"
+    summary: "Add a helpful line to a figure to create shapes you already understand."
+    what: |
+      An **auxiliary line** is a segment you add to a diagram that was not in the problem — a height, a diagonal, a parallel line, or a line splitting a shape. It creates triangles, rectangles or parallel lines whose properties you know.
+    when:
+      - "A geometric figure is unfamiliar or irregular."
+      - "You need a right angle (draw a height) or equal angles (draw a parallel line)."
+    why: |
+      Most geometry facts are about a few basic shapes. An auxiliary line converts a hard figure into basic shapes, so known theorems apply.
+    examples:
+      - problem: "Find the area of a trapezoid with parallel sides 6 and 10 and height 4."
+        solution: |
+          Draw a diagonal. It splits the trapezoid into two triangles with the same height 4: areas $\tfrac12(6)(4) = 12$ and $\tfrac12(10)(4) = 20$. Total area $= 32$.
+      - problem: "Why do the angles of a triangle add to 180°?"
+        solution: |
+          Through one vertex draw a line parallel to the opposite side. The two new angles equal the two base angles (alternate interior angles), and together with the top angle they form a straight angle: $180^\circ$.
+    skills: [area-composite]
+
+  - id: similar-triangles
+    name: "Identify similar triangles"
+    icon: "🔺"
+    summary: "Look for triangles with the same angles — their sides are proportional."
+    what: |
+      Two triangles are **similar** when their corresponding angles are equal. Then each pair of corresponding sides has the same ratio (the scale factor). Look for shared angles, vertical angles, parallel lines and right angles.
+    when:
+      - "Shadows, mirrors, ramps and indirect measurement problems."
+      - "A figure contains a triangle inside another triangle, or two triangles meeting at a point."
+    why: |
+      Similarity converts a geometry picture into a proportion — which is often an easy equation to solve.
+    examples:
+      - problem: "A 1.5 m student casts a 2 m shadow at the same time a tree casts a 12 m shadow. How tall is the tree?"
+        solution: |
+          The sun's rays make the same angle with the ground, and both the student and the tree stand vertically, so the triangles are similar. $\dfrac{h}{12} = \dfrac{1.5}{2}$, so $h = 9$ m.
+    skills: [pythagorean-theorem]
+
+  - id: work-backward
+    name: "Work backward"
+    icon: "⏪"
+    summary: "Start from the end result and undo each step in reverse order."
+    what: |
+      When you know the *final* result of a sequence of operations, begin at the end and **undo** each operation in reverse order: undo adding by subtracting, undo halving by doubling, and so on.
+    when:
+      - "A problem tells you what happened step by step and gives the final amount."
+      - "Solving equations — isolating a variable is working backward."
+    why: |
+      Every operation in the chain has an inverse. Applying inverses in reverse order returns you to the starting value, the same way you retrace a route home.
+    examples:
+      - problem: "I think of a number, multiply by 3, then subtract 4, and get 17. What was my number?"
+        solution: |
+          Undo “subtract 4”: $17 + 4 = 21$. Undo “multiply by 3”: $21 \div 3 = 7$. Check: $3(7) - 4 = 17$ ✓.
+    skills: [two-step-equations, mean-and-sums]
+
+  - id: break-subproblems
+    name: "Break a problem into smaller subproblems"
+    icon: "🧩"
+    summary: "Split a big question into smaller questions you can answer one at a time."
+    what: |
+      Ask: “What would I need to know first?” Each answer becomes a **subproblem**. Solve the subproblems, then combine their results.
+    when:
+      - "The question cannot be answered in one calculation."
+      - "Several quantities must be found before the final one."
+    why: |
+      Complex problems are usually built from simple ones. Solving pieces separately keeps your thinking organized and makes each mistake easier to find.
+    examples:
+      - problem: "Notebooks cost \\$3 and pens \\$1.50. How much do 4 notebooks and 6 pens cost?"
+        solution: |
+          Subproblem 1: notebooks cost $4 \times 3 = 12$ dollars. Subproblem 2: pens cost $6 \times 1.50 = 9$ dollars. Combine: $12 + 9 = 21$ dollars.
+    skills: [area-composite, unit-rate, percent-change]
+
+  - id: find-pattern
+    name: "Find a pattern"
+    icon: "🔁"
+    summary: "Compute a few cases, look for what repeats or grows regularly, then generalize."
+    what: |
+      Generate a few examples or terms and organize them. Look for a constant difference (linear pattern), a constant ratio (exponential pattern), or a repeating cycle. Then describe the pattern with a rule.
+    when:
+      - "Sequences, repeating decimals, growing figures."
+      - "A question asks about a far-away case (the 100th term)."
+    why: |
+      Mathematics is the science of patterns. A rule that fits every computed case — and that you can explain — lets you jump straight to any case.
+    examples:
+      - problem: "What is the 50th term of 4, 7, 10, 13, …?"
+        solution: |
+          Each term adds 3, so the $n$th term is $4 + 3(n-1)$. The 50th term is $4 + 3(49) = 151$.
+    skills: [repeating-decimals, exponential-vs-linear, linear-function-model]
+
+  - id: organized-list
+    name: "Make an organized list or table"
+    icon: "📋"
+    summary: "List all possibilities systematically so none are missed or repeated."
+    what: |
+      Arrange cases in a fixed order — by size, by first choice, by row and column — so you can be sure the list is complete. Tables are organized lists with two directions.
+    when:
+      - "Counting outcomes in probability."
+      - "Comparing two quantities over time."
+      - "Finding all factors or all combinations."
+    why: |
+      A random list easily skips or repeats a case. A system (for example, “first die = 3, second die = 1, 2, …, 6”) guarantees completeness.
+    examples:
+      - problem: "List all factors of 36."
+        solution: |
+          Pair factors from the outside in: $1 \times 36$, $2 \times 18$, $3 \times 12$, $4 \times 9$, $6 \times 6$. Factors: 1, 2, 3, 4, 6, 9, 12, 18, 36.
+    skills: [compound-probability, gcf-lcm, exponential-vs-linear]
+
+  - id: consider-cases
+    name: "Consider different cases"
+    icon: "🔀"
+    summary: "Split the problem into separate cases, solve each, then combine."
+    what: |
+      When a situation can happen in several distinct ways, handle each way (case) separately. Make sure the cases do not overlap and together cover everything.
+    when:
+      - "“At least”, “or”, and “one of” questions in probability."
+      - "Absolute value, even/odd, positive/negative situations."
+    why: |
+      Each case is simpler than the whole problem. If the cases are disjoint and complete, adding their counts gives the total exactly.
+    examples:
+      - problem: "How many two-digit numbers have digits that add to 4?"
+        solution: |
+          Case by tens digit: 1 → 13; 2 → 22; 3 → 31; 4 → 40. That is 4 numbers.
+    skills: [compound-probability]
+
+  - id: invariant
+    name: "Identify an invariant"
+    icon: "⚖️"
+    summary: "Find something that stays the same while other things change."
+    what: |
+      An **invariant** is a quantity or property that does not change during a process — a total, a difference, a length, a parity (odd/even). Spotting it often gives an equation or proves something is impossible.
+    when:
+      - "Something moves, slides, is exchanged or transformed."
+      - "A question asks whether a result is possible."
+    why: |
+      If a property never changes, then the start and the end must share it. That single fact can replace a long calculation.
+    examples:
+      - problem: "A ladder slides down a wall. What stays the same?"
+        solution: |
+          The ladder's **length** is invariant. In every position the ladder is the hypotenuse of the same-length right triangle: $(\text{base})^2 + (\text{height})^2 = L^2$.
+      - problem: "Why does subtracting $x$ from $100x$ convert $x = 0.\\overline{36}$ into a fraction?"
+        solution: |
+          Shifting the decimal two places leaves the repeating tail $0.3636\ldots$ unchanged. Subtracting removes the tail: $99x = 36$.
+    skills: [pythagorean-theorem, repeating-decimals]
+
+  - id: simpler-example
+    name: "Test a simpler example"
+    icon: "🔬"
+    summary: "Try smaller numbers or a special case to understand the structure."
+    what: |
+      Replace awkward numbers with easy ones, or try a small case you can check by hand. Notice *how* you solved the simple version, then apply the same method to the real problem.
+    when:
+      - "The numbers are large or messy."
+      - "You are unsure which operation to use."
+    why: |
+      The method usually does not depend on the size of the numbers. A simple example reveals the method without the distraction of hard arithmetic.
+    examples:
+      - problem: "Is a 50% increase followed by a 50% decrease a return to the start?"
+        solution: |
+          Try \$100: increase to \$150, then decrease by half to \$75. Not the start! The decrease is applied to a bigger amount.
+    skills: [percent-change]
+
+  - id: verify-substitution
+    name: "Verify by substitution"
+    icon: "✅"
+    summary: "Plug your answer back into the original conditions to make sure it works."
+    what: |
+      After solving, put your answer back into the **original** problem — not your rewritten equation — and check that every condition is satisfied.
+    when:
+      - "After solving any equation, inequality or system."
+      - "When an answer must satisfy several conditions."
+    why: |
+      Substitution catches algebra slips and also catches equations that were set up wrongly from the start, because it tests the answer against the actual story.
+    examples:
+      - problem: "You found $a = 80$, $s = 70$ for “150 tickets, \\$1520 total, adult \\$12, student \\$8.” Check it."
+        solution: |
+          Count: $80 + 70 = 150$ ✓. Money: $12(80) + 8(70) = 960 + 560 = 1520$ ✓. Both conditions hold.
+    skills: [systems-linear, two-step-equations, linear-inequality-context]
+
+  - id: estimate-check
+    name: "Estimate and check reasonableness"
+    icon: "🎯"
+    summary: "Predict a rough answer first; compare it with your final result."
+    what: |
+      Round the numbers and estimate the answer before calculating. Afterwards ask: Is my answer close to the estimate? Does it have sensible units and size? Is it the right kind of number (whole, positive, less than 1)?
+    when:
+      - "Every word problem."
+      - "When an answer “feels” too big or too small."
+    why: |
+      Estimates catch large errors (wrong operation, misplaced decimal) that are hard to see once you are deep in a calculation.
+    examples:
+      - problem: "A probability came out as 1.4. Reasonable?"
+        solution: |
+          No — every probability is between 0 and 1. Something was counted wrongly (perhaps favorable and total were swapped).
+    skills: [compound-probability, circle-measurement]
+
+  - id: use-symmetry
+    name: "Use symmetry or balance"
+    icon: "🦋"
+    summary: "Look for a central value or balanced structure that simplifies the problem."
+    what: |
+      Many situations are balanced around a center: consecutive numbers around their middle, a data set around its mean, a figure around a line. Working from the center can replace a longer calculation.
+    when:
+      - "Evenly spaced numbers (consecutive integers, arithmetic sequences)."
+      - "Symmetric shapes and fair games."
+    why: |
+      Values that are spaced evenly around a center have that center as their average, so the sum is (center) × (count).
+    examples:
+      - problem: "Five consecutive integers add to 100. What is the middle one?"
+        solution: |
+          The numbers are balanced around the middle one, so the middle is their average: $100 \div 5 = 20$. The numbers are 18, 19, 20, 21, 22.
+    skills: [writing-linear-equations, mean-and-sums]

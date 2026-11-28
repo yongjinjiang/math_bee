@@ -1,0 +1,122 @@
+id: IM1-GPE-01
+title: "Rhombus or Square?"
+course: im1
+subject: geometry
+domain: "G-GPE"
+standards: ["G-GPE.B.4", "G-GPE.B.5", "G-GPE.B.7"]
+difficulty: 4
+statement: |
+  Quadrilateral $ABCD$ has vertices $A(1, 1)$, $B(5, 2)$, $C(6, 6)$ and $D(2, 5)$.
+
+  Use coordinates to decide: Is $ABCD$ a rhombus? Is it a square?
+diagram: rhombus
+skills: [quadrilateral-coordinate-proof, coordinate-distance, slope-parallel-perpendicular]
+strategies: [break-subproblems, draw-diagram, verify-substitution]
+quantities:
+  criteria: "what you need to show for a rhombus and for a square"
+  sides: "the four side lengths"
+  is_rhombus: "whether the sides are all congruent"
+  slopes: "the slopes of two adjacent sides"
+  product: "the product of the adjacent slopes"
+steps:
+  - id: s0
+    card: "Decide what you must show for each shape"
+    gives: criteria
+    prompt: "Which statement correctly describes what to prove?"
+    response:
+      type: choice
+      options:
+        - { text: "Rhombus: four congruent sides. Square: a rhombus that also has a right angle.", correct: true }
+        - { text: "Rhombus: four right angles. Square: four congruent sides.", feedback: "Four right angles makes a rectangle, not a rhombus.", kind: formula }
+        - { text: "It is a square if all four sides look equal in the picture.", feedback: "A picture can mislead, and a rhombus also has four equal sides. We need calculations.", kind: strategy }
+    explanation: "Rhombus = four congruent sides. Square = rhombus + right angle."
+    skill: quadrilateral-coordinate-proof
+  - id: s1
+    card: "Find all four side lengths with the distance formula"
+    gives: sides
+    needs: [criteria]
+    prompt: "Find each side length. Exact values like `sqrt(17)` or decimals rounded to 2 places are fine."
+    response: { type: tuple, labels: ["AB", "BC", "CD", "DA"], answer: ["sqrt(17)", "sqrt(17)", "sqrt(17)", "sqrt(17)"] }
+    hints:
+      - "$d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$."
+      - "From A to B: across 4, up 1."
+    explanation: "Each side has changes of 4 and 1 (in some order), so each length is $\\sqrt{4^2 + 1^2} = \\sqrt{17}$."
+    skill: coordinate-distance
+  - id: s2
+    card: "Decide whether the sides are all congruent"
+    gives: is_rhombus
+    needs: [sides]
+    prompt: "What do the side lengths show?"
+    response:
+      type: choice
+      options:
+        - { text: "All four sides equal √17, so ABCD is a rhombus.", correct: true }
+        - { text: "All four sides are equal, so ABCD must be a square.", feedback: "Equal sides alone give a rhombus. A square also needs right angles.", kind: strategy }
+        - { text: "The sides are not all equal, so it is not a rhombus.", feedback: "Check your lengths again.", kind: computation }
+    explanation: "Four congruent sides → rhombus."
+    skill: quadrilateral-coordinate-proof
+  - id: s3
+    card: "Find the slopes of two adjacent sides"
+    gives: slopes
+    needs: [criteria]
+    prompt: "Find the slopes of $\\overline{AB}$ and $\\overline{BC}$."
+    response: { type: tuple, labels: ["slope of AB", "slope of BC"], answer: ["1/4", "4"] }
+    hints:
+      - "Slope = rise ÷ run."
+    mistakes:
+      - { answer: "4, 1/4", kind: formula, feedback: "Slope is rise over run (change in y ÷ change in x). Check the order." }
+    explanation: "AB: $\\dfrac{2-1}{5-1} = \\dfrac14$. BC: $\\dfrac{6-2}{6-5} = 4$."
+    skill: slope-parallel-perpendicular
+  - id: s4
+    card: "Test whether the adjacent sides are perpendicular"
+    gives: product
+    needs: [slopes]
+    prompt: "Multiply the two slopes. What is the product?"
+    response: { type: number, answer: 1 }
+    hints:
+      - "Perpendicular slopes multiply to −1."
+    explanation: "$\\tfrac14 \\times 4 = 1 \\ne -1$, so angle $B$ is **not** a right angle."
+    skill: slope-parallel-perpendicular
+pathways:
+  - id: A
+    name: "Sides, then angles"
+    steps: [s0, s1, s2, s3, s4]
+distractors:
+  - id: d1
+    card: "Measure the sides on the picture with a ruler"
+    why: "a coordinate proof must use calculations; drawings can be inaccurate."
+  - id: d2
+    card: "Find the perimeter of ABCD"
+    why: "the perimeter doesn’t tell you whether sides are equal or angles are right angles."
+planHints:
+  - "Start by deciding what properties define a rhombus and a square."
+  - "The question has two parts: side lengths answer one, slopes answer the other."
+final:
+  prompt: "What is the best classification of ABCD?"
+  response:
+    type: choice
+    options:
+      - { text: "A rhombus, but not a square.", correct: true }
+      - { text: "A square.", feedback: "The adjacent slopes multiply to 1, not −1, so there is no right angle.", kind: strategy }
+      - { text: "Neither a rhombus nor a square.", feedback: "Four congruent sides make it a rhombus.", kind: strategy }
+      - { text: "A rectangle.", feedback: "A rectangle needs right angles, and ABCD has none.", kind: formula }
+  needs: [is_rhombus, product]
+  explanation: "Four sides of length $\\sqrt{17}$ → rhombus. Adjacent slopes $\\tfrac14$ and $4$ multiply to $1 \\ne -1$ → no right angle → not a square."
+verify:
+  prompt: "Check with the diagonals. Find the lengths of $\\overline{AC}$ and $\\overline{BD}$. (A square’s diagonals are equal.)"
+  response: { type: tuple, labels: ["AC", "BD"], answer: ["sqrt(50)", "sqrt(18)"] }
+  explanation: "$AC = \\sqrt{5^2+5^2} = \\sqrt{50}$, $BD = \\sqrt{3^2+3^2} = \\sqrt{18}$. They are unequal, which confirms it is not a square. ✓"
+reflection: "In a coordinate proof, decide first *which* property proves the claim, then compute exactly that."
+solution: |
+  **Sides:** $AB = BC = CD = DA = \sqrt{17}$ → rhombus.
+
+  **Angle:** slope $AB = \tfrac14$, slope $BC = 4$; product $= 1 \ne -1$, so $\angle B$ is not a right angle.
+
+  $ABCD$ is a **rhombus but not a square**. (Check: diagonals $\sqrt{50} \ne \sqrt{18}$.)
+source:
+  type: original
+  description: "Original problem written for MathPath on coordinate proofs of quadrilateral properties (CA CCSSM G-GPE.B.4, B.5, B.7)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

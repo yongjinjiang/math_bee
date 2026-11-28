@@ -1,0 +1,176 @@
+# Skill Bank — Grade 8. Original explanations written for MathPath, aligned to CA CCSSM.
+
+skills:
+  - id: repeating-decimals
+    name: "Converting repeating decimals to fractions"
+    course: grade8
+    domain: "8.NS"
+    standards: ["8.NS.A.1"]
+    summary: "Multiply by a power of 10 that shifts one full repeating block, then subtract."
+    explanation: |
+      Let $x$ be the repeating decimal. If the repeating block has $k$ digits, multiply by $10^k$. Then $10^k x$ and $x$ have **identical tails** after the decimal point, so subtracting removes the tail:
+      $$10^k x - x = (\text{whole-number part}) \quad\Rightarrow\quad x = \frac{\text{that number}}{10^k - 1}.$$
+      This shows every repeating decimal is rational.
+    formulas:
+      - '$0.\overline{ab} = \dfrac{ab}{99}$, $\ 0.\overline{a} = \dfrac{a}{9}$'
+    whenToUse:
+      - "Showing a decimal is rational; exact arithmetic with repeating decimals."
+    examples:
+      - problem: "Write $0.\\overline{7}$ as a fraction."
+        solution: |
+          $x = 0.777\ldots$, $10x = 7.777\ldots$. Subtract: $9x = 7$, so $x = \tfrac{7}{9}$.
+    mistakes:
+      - "Multiplying by 10 when the block has two digits — the tails do not line up."
+      - "Subtracting in the wrong order and getting a negative."
+    prerequisites: [equivalent-fractions]
+    strategies: [invariant, find-pattern]
+
+  - id: square-roots
+    name: "Square roots"
+    course: grade8
+    domain: "8.EE"
+    standards: ["8.EE.A.2"]
+    summary: "√a is the non-negative number whose square is a."
+    explanation: |
+      $\sqrt{a} = b$ means $b \ge 0$ and $b^2 = a$. Perfect squares ($1, 4, 9, 16, 25, \dots$) have whole-number roots. Other roots, like $\sqrt{17}$, are irrational; leave them exact or approximate ($\sqrt{17} \approx 4.12$).
+    formulas:
+      - '$\sqrt{a^2} = a$ for $a \ge 0$'
+      - '$x^2 = p \Rightarrow x = \pm\sqrt{p}$ (a length uses the positive root)'
+    whenToUse:
+      - "Pythagorean Theorem, distance formula, areas of squares."
+    examples:
+      - problem: "Solve $x^2 = 400$ for a length $x$."
+        solution: |
+          $x = \sqrt{400} = 20$ (length is positive).
+    mistakes:
+      - "Thinking $\\sqrt{a+b} = \\sqrt a + \\sqrt b$. It is not: $\\sqrt{9+16} = 5$, but $3+4 = 7$."
+      - "Halving instead of taking a square root."
+    prerequisites: []
+    strategies: [estimate-check]
+
+  - id: pythagorean-theorem
+    name: "The Pythagorean Theorem"
+    course: grade8
+    domain: "8.G"
+    standards: ["8.G.B.7", "8.G.B.6"]
+    summary: "In a right triangle, a² + b² = c², where c is the hypotenuse."
+    explanation: |
+      For a right triangle with legs $a$, $b$ and hypotenuse $c$ (the side opposite the right angle):
+      $$a^2 + b^2 = c^2.$$
+      To find a **leg**, rearrange: $a = \sqrt{c^2 - b^2}$. The **converse** also holds: if $a^2 + b^2 = c^2$, the triangle has a right angle — use this to check your work.
+    formulas:
+      - '$c = \sqrt{a^2 + b^2}$'
+      - '$a = \sqrt{c^2 - b^2}$'
+      - 'common triples: 3-4-5, 5-12-13, 7-24-25, 8-15-17'
+    whenToUse:
+      - "Ladders, ramps, diagonals, distances on a grid — anywhere a right angle appears."
+    examples:
+      - problem: "A rectangle is 8 by 15. How long is its diagonal?"
+        solution: |
+          $d = \sqrt{8^2 + 15^2} = \sqrt{64 + 225} = \sqrt{289} = 17$.
+    mistakes:
+      - "Adding squares when finding a leg (you must subtract)."
+      - "Treating a leg as the hypotenuse."
+      - "Assuming that sliding one side by some amount changes the other side by the same amount."
+    prerequisites: [square-roots]
+    strategies: [draw-diagram, invariant, verify-substitution]
+    diagram: "ladder"
+
+  - id: linear-equations-one-var
+    name: "Linear equations in one variable"
+    course: grade8
+    domain: "8.EE"
+    standards: ["8.EE.C.7"]
+    summary: "Use the distributive property and combine like terms to solve equations with variables on both sides."
+    explanation: |
+      Simplify each side (distribute, combine like terms), collect variable terms on one side and constants on the other, then divide. A linear equation has **one** solution, **no** solution ($0 = 5$), or **infinitely many** solutions ($0 = 0$).
+    formulas:
+      - '$a(b + c) = ab + ac$'
+    whenToUse:
+      - "After substitution in a system; equations with parentheses."
+    examples:
+      - problem: "Solve $12a + 8(150 - a) = 1520$."
+        solution: |
+          $12a + 1200 - 8a = 1520 \Rightarrow 4a = 320 \Rightarrow a = 80$.
+    mistakes:
+      - "Distributing to only the first term: $8(150 - a) \\ne 1200 - a$."
+      - "Sign errors when subtracting a negative term."
+    prerequisites: [two-step-equations]
+    strategies: [verify-substitution]
+
+  - id: systems-linear
+    name: "Systems of two linear equations"
+    course: grade8
+    domain: "8.EE"
+    standards: ["8.EE.C.8b", "8.EE.C.8c"]
+    summary: "Two unknowns need two equations. Solve by substitution or elimination."
+    explanation: |
+      A **system** is a pair of equations sharing unknowns. Its solution satisfies **both** equations.
+
+      - **Substitution:** solve one equation for one variable, substitute into the other.
+      - **Elimination:** multiply equations so one variable has equal (or opposite) coefficients, then subtract (or add) to eliminate it.
+
+      Both methods lead to one equation in one unknown. Solve it, then substitute back to find the other variable.
+    formulas:
+      - 'count equation + value equation: $a + s = N$, $p_a a + p_s s = T$'
+    whenToUse:
+      - "Two kinds of items, a total count and a total value (tickets, coins, mixtures)."
+    examples:
+      - problem: "Solve $x + y = 10$, $x - y = 4$."
+        solution: |
+          Add the equations: $2x = 14$, so $x = 7$, and $y = 3$. Check: $7 + 3 = 10$ ✓, $7 - 3 = 4$ ✓.
+    mistakes:
+      - "Mixing up which price goes with which variable."
+      - "Finding one variable and forgetting to find the other."
+      - "Checking only one of the two equations."
+    prerequisites: [linear-equations-one-var]
+    strategies: [translate-equation, verify-substitution, known-unknown]
+
+  - id: slope-rate-of-change
+    name: "Slope and rate of change"
+    course: grade8
+    domain: "8.F"
+    standards: ["8.F.B.4", "8.EE.B.6"]
+    summary: "Slope = (change in output) ÷ (change in input)."
+    explanation: |
+      Between two points $(x_1, y_1)$ and $(x_2, y_2)$:
+      $$m = \frac{y_2 - y_1}{x_2 - x_1}.$$
+      In context the slope is a **rate**, with units such as cm per week.
+    formulas:
+      - '$m = \dfrac{\Delta y}{\Delta x}$'
+    whenToUse:
+      - "Two data points of a linear relationship are known."
+    examples:
+      - problem: "A car is 40 km away at 1 h and 130 km away at 2.5 h. What is its speed?"
+        solution: |
+          $m = \dfrac{130 - 40}{2.5 - 1} = \dfrac{90}{1.5} = 60$ km/h.
+    mistakes:
+      - "Dividing the input change by the output change."
+      - "Subtracting in different orders on top and bottom."
+    prerequisites: [unit-rate]
+    strategies: [known-unknown]
+
+  - id: linear-function-model
+    name: "Constructing a linear function model"
+    course: grade8
+    domain: "8.F"
+    standards: ["8.F.B.4"]
+    summary: "Find the rate of change and initial value to write y = mx + b, then use it to answer questions."
+    explanation: |
+      A linear model $y = mx + b$ needs two numbers: the **rate of change** $m$ and the **initial value** $b$ (the output when $x = 0$). Find $m$ from two points, then substitute one point to find $b$:
+      $$b = y_1 - m x_1.$$
+      Use the model forward (input → output) or backward (solve for the input).
+    formulas:
+      - '$y = mx + b$'
+      - '$b = y_1 - m x_1$'
+    whenToUse:
+      - "Steady growth or decline: plants, savings, taxi fares, temperatures."
+    examples:
+      - problem: "A taxi charges \\$11 for 3 miles and \\$17 for 6 miles. Write the fare function."
+        solution: |
+          $m = \dfrac{17-11}{6-3} = 2$ dollars/mile. $b = 11 - 2(3) = 5$. Fare $f = 2x + 5$.
+    mistakes:
+      - "Using the first data point as the initial value even when it is not at $x = 0$."
+      - "Solving for the output when the question asks for the input."
+    prerequisites: [slope-rate-of-change, two-step-equations]
+    strategies: [translate-equation, find-pattern, verify-substitution]

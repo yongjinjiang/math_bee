@@ -1,0 +1,125 @@
+# Skill Bank — Grade 7. Original explanations written for MathPath, aligned to CA CCSSM.
+
+skills:
+  - id: percent-change
+    name: "Percent increase, decrease and successive changes"
+    course: grade7
+    domain: "7.RP"
+    standards: ["7.RP.A.3"]
+    summary: "Change by p% means multiply by (1 ± p/100); successive changes multiply."
+    explanation: |
+      An increase of $p\%$ adds $p\%$ **of the current amount**: new $= \text{old} \times \left(1 + \tfrac{p}{100}\right)$. A decrease of $p\%$ multiplies by $\left(1 - \tfrac{p}{100}\right)$.
+
+      When changes happen one after another, the second percent is taken of the **new** amount — so the multipliers multiply. Percents do *not* simply add or subtract.
+    formulas:
+      - '$\text{new} = \text{old} \times (1 \pm r)$, where $r = p/100$'
+      - 'two changes: $\text{final} = \text{old} \times (1 + r_1)(1 - r_2)$'
+    whenToUse:
+      - "Markups, discounts, sales tax, tips, population changes."
+    examples:
+      - problem: "A \\$50 item gets 10% sales tax. What is the total?"
+        solution: |
+          Multiplier $1.10$: $50 \times 1.10 = 55$ dollars.
+    mistakes:
+      - "Combining a 25% increase and a 20% decrease into a “5% increase”."
+      - "Taking the second percent of the original price instead of the current price."
+      - "Using 0.25 as the multiplier for a 25% increase (that finds the increase, not the new price)."
+    prerequisites: [unit-rate]
+    strategies: [simpler-example, break-subproblems]
+
+  - id: two-step-equations
+    name: "Solving equations of the form px + q = r"
+    course: grade7
+    domain: "7.EE"
+    standards: ["7.EE.B.4a"]
+    summary: "Undo the operations in reverse order to isolate the variable."
+    explanation: |
+      To solve $px + q = r$: subtract $q$ from both sides, then divide both sides by $p$:
+      $$x = \frac{r - q}{p}.$$
+      Each step produces an **equivalent** equation, so the solution never changes. Arithmetic reasoning (working backward) and algebra are the same process.
+    formulas:
+      - '$px + q = r \;\Rightarrow\; x = \dfrac{r-q}{p}$'
+    whenToUse:
+      - "One unknown, used once, with at most two operations applied to it."
+    examples:
+      - problem: "Solve $3x + 7 = 31$."
+        solution: |
+          $3x = 24$, so $x = 8$. Check: $3(8) + 7 = 31$ ✓.
+    mistakes:
+      - "Dividing before subtracting (undoing in the wrong order): $3x + 7 = 31 \\Rightarrow x + 7 = 10.33$."
+      - "Doing an operation to only one side of the equation."
+    prerequisites: []
+    strategies: [work-backward, translate-equation, verify-substitution]
+
+  - id: linear-inequality-context
+    name: "Writing and solving inequalities in context"
+    course: grade7
+    domain: "7.EE"
+    standards: ["7.EE.B.4b"]
+    summary: "Translate “at most / at least” into ≤ / ≥, solve, and interpret the solution in context."
+    explanation: |
+      Inequalities are solved like equations, with one extra rule: **multiplying or dividing by a negative number reverses the inequality sign**.
+
+      In context, interpret the solution set. If the unknown counts objects (rides, tickets, people), only whole numbers make sense, so “$r \le 13.7$” means at most **13**.
+    formulas:
+      - '“at most” → $\le$, “at least” → $\ge$, “more than” → $>$, “fewer than” → $<$'
+    whenToUse:
+      - "Budgets, limits, minimum requirements."
+    examples:
+      - problem: "Tickets cost \\$8 and you have \\$50. How many tickets can you buy?"
+        solution: |
+          $8t \le 50 \Rightarrow t \le 6.25$. You can buy at most **6** tickets.
+    mistakes:
+      - "Rounding 13.71 up to 14 — that would go over the limit."
+      - "Using $<$ when “at most” allows equality ($\\le$)."
+      - "Forgetting a fixed fee."
+    prerequisites: [two-step-equations]
+    strategies: [translate-equation, verify-substitution]
+
+  - id: compound-probability
+    name: "Probability of compound events"
+    course: grade7
+    domain: "7.SP"
+    standards: ["7.SP.C.8a", "7.SP.C.8b"]
+    summary: "Use an organized list or table of equally likely outcomes, then count favorable ones."
+    explanation: |
+      A **compound event** involves two or more actions, like rolling two number cubes. List the **sample space** systematically (a table works well for two actions). With equally likely outcomes:
+      $$P(\text{event}) = \frac{\text{number of favorable outcomes}}{\text{total number of outcomes}}.$$
+      Probabilities are always between 0 and 1. The **complement** rule: $P(\text{not } A) = 1 - P(A)$.
+    formulas:
+      - 'Two number cubes: $6 \times 6 = 36$ equally likely outcomes'
+    whenToUse:
+      - "Two dice, two spinners, coin and die, choosing two items."
+    examples:
+      - problem: "A coin is tossed and a number cube rolled. What is $P(\\text{heads and } 6)$?"
+        solution: |
+          Total outcomes $2 \times 6 = 12$; favorable: (H, 6) only. $P = \tfrac{1}{12}$.
+    mistakes:
+      - "Treating the sums 2 through 12 as equally likely (11 outcomes) — they are not."
+      - "Counting (3, 6) and (6, 3) as the same outcome."
+      - "Forgetting to simplify the fraction."
+    prerequisites: [equivalent-fractions]
+    strategies: [organized-list, consider-cases, estimate-check]
+
+  - id: circle-measurement
+    name: "Circumference and area of circles"
+    course: grade7
+    domain: "7.G"
+    standards: ["7.G.B.4"]
+    summary: "C = πd = 2πr and A = πr²."
+    explanation: |
+      The ratio of any circle's circumference to its diameter is the same number, $\pi \approx 3.14159$. So $C = \pi d = 2\pi r$. The area is $A = \pi r^2$ — imagine cutting the circle into thin wedges and rearranging them into a shape close to a rectangle with sides $\pi r$ and $r$.
+    formulas:
+      - '$C = \pi d = 2 \pi r$'
+      - '$A = \pi r^2$'
+    whenToUse:
+      - "Wheels, tracks, circular gardens and pools."
+    examples:
+      - problem: "A circle has circumference $10\\pi$. Find its area."
+        solution: |
+          $2\pi r = 10\pi \Rightarrow r = 5$. $A = \pi (5)^2 = 25\pi \approx 78.5$.
+    mistakes:
+      - "Using the diameter in $A = \\pi r^2$."
+      - "Squaring $\\pi r$ instead of just $r$."
+    prerequisites: []
+    strategies: [draw-diagram, estimate-check]

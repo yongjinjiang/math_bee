@@ -1,0 +1,128 @@
+id: G7-EE-01
+title: "How Many Rides?"
+course: grade7
+subject: algebra
+domain: "7.EE"
+standards: ["7.EE.B.4b"]
+difficulty: 2
+statement: |
+  Maya has \$60 to spend at the fair. Admission costs \$12, and each ride costs \$3.50.
+
+  What is the **greatest** number of rides Maya can go on?
+skills: [linear-inequality-context, two-step-equations]
+strategies: [translate-equation, work-backward, verify-substitution]
+quantities:
+  var_def: "a variable that names the unknown"
+  ineq: "an inequality describing Maya’s spending"
+  ineq2: "the inequality with the variable term isolated"
+  money_left: "the money left for rides after admission"
+  bound: "the largest number of rides the money allows (possibly not a whole number)"
+steps:
+  - id: s1
+    card: "Choose a variable and say what it represents"
+    gives: var_def
+    prompt: "Which is the best choice of variable for this problem?"
+    response:
+      type: choice
+      options:
+        - { text: "Let r = the number of rides Maya goes on.", correct: true, feedback: "Yes — the variable names the quantity the question asks for." }
+        - { text: "Let r = the cost of one ride.", feedback: "The cost of a ride is already known (\\$3.50). Name the *unknown*.", kind: strategy }
+        - { text: "Let r = the total cost of admission.", feedback: "Admission is known (\\$12). The unknown is something else.", kind: strategy }
+    explanation: "The unknown is the number of rides, so let $r$ be the number of rides."
+    strategy: known-unknown
+  - id: s2
+    card: "Write an inequality for Maya’s total spending"
+    gives: ineq
+    needs: [var_def]
+    prompt: "Write an inequality in $r$: the total Maya spends must be **at most** \\$60. (Type `<=` for ≤.)"
+    response: { type: inequality, answer: "12 + 3.5 r <= 60", vars: [r] }
+    hints:
+      - "Total spending = admission + (cost per ride) × (number of rides)."
+      - "“At most” means less than *or equal to*."
+    mistakes:
+      - { answer: "3.5 r <= 60", kind: reading, feedback: "Don’t forget the \\$12 admission — she pays it no matter how many rides she takes." }
+    explanation: "$12 + 3.5r \\le 60$."
+    skill: linear-inequality-context
+    strategy: translate-equation
+  - id: s3
+    card: "Isolate the variable term"
+    gives: ineq2
+    needs: [ineq]
+    prompt: "Subtract 12 from both sides. What inequality do you get?"
+    response: { type: inequality, answer: "3.5 r <= 48", vars: [r] }
+    hints:
+      - "Do the same thing to both sides; the inequality sign stays the same when you subtract."
+    explanation: "$3.5r \\le 48$."
+    skill: two-step-equations
+  - id: s4
+    card: "Divide to solve for the variable"
+    gives: bound
+    needs: [ineq2]
+    prompt: "Divide both sides by 3.5. Then $r \\le$ what number? (A decimal rounded to 2 places or a fraction is fine.)"
+    response: { type: number, answer: "48/3.5" }
+    hints:
+      - "Dividing by a positive number keeps the direction of the inequality."
+    explanation: "$r \\le 48 \\div 3.5 \\approx 13.71$."
+    skill: linear-inequality-context
+  - id: b1
+    card: "Find the money left for rides after paying admission"
+    gives: money_left
+    prompt: "After paying admission, how much money does Maya have for rides?"
+    hints:
+      - "Admission is paid once, before any rides."
+    response: { type: number, answer: 48, unit: dollars }
+    explanation: "$60 - 12 = 48$ dollars."
+    strategy: work-backward
+  - id: b2
+    card: "Divide the remaining money by the price of one ride"
+    gives: bound
+    needs: [money_left]
+    prompt: "How many rides could that money pay for? (Give the exact quotient as a decimal or fraction — do not round to a whole number yet.)"
+    hints:
+      - "How many groups of 3.50 fit into the money that is left?"
+    response: { type: number, answer: "48/3.5" }
+    ecf: "money_left / 3.5"
+    explanation: "$48 \\div 3.5 \\approx 13.71$."
+pathways:
+  - id: A
+    name: "Write and solve an inequality"
+    steps: [s1, s2, s3, s4]
+  - id: B
+    name: "Arithmetic reasoning"
+    steps: [b1, b2]
+distractors:
+  - id: d1
+    card: "Divide \\$60 by the price of one ride"
+    why: "that ignores the \\$12 admission that Maya must pay first."
+  - id: d2
+    card: "Round the result up to the next whole number"
+    why: "rounding up would cost more than Maya has. Partial rides are impossible, so the answer must round *down*."
+planHints:
+  - "What does Maya pay no matter what? What depends on the number of rides?"
+  - "Rides come in whole numbers. You will need to interpret your result at the end."
+final:
+  prompt: "What is the greatest whole number of rides Maya can go on?"
+  response: { type: number, answer: 13, form: integer }
+  ecf: "floor(bound)"
+  needs: [bound]
+  mistakes:
+    - { answer: 14, kind: reading, feedback: "14 rides would cost 12 + 14 × 3.50 = \\$61 — more than \\$60. Round down." }
+  explanation: "$r \\le 13.71\\ldots$ and $r$ must be a whole number, so the greatest number of rides is **13**."
+verify:
+  prompt: "Check: how much would admission plus 13 rides cost in total?"
+  response: { type: number, answer: 57.5, unit: dollars }
+  explanation: "$12 + 13 \\times 3.50 = 57.50 \\le 60$ ✓. One more ride would make it \\$61, which is too much."
+reflection: "An inequality’s solution can include numbers that make no sense in context. Interpret it: here only whole numbers of rides count."
+solution: |
+  Let $r$ be the number of rides. Spending: $12 + 3.5r \le 60$.
+
+  $3.5r \le 48 \Rightarrow r \le 13.71\ldots$
+
+  Rides are whole numbers, so Maya can go on at most **13 rides** (cost \$57.50).
+source:
+  type: original
+  description: "Original problem written for MathPath on word-problem inequalities (CA CCSSM 7.EE.B.4b)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

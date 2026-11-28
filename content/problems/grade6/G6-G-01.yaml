@@ -1,0 +1,151 @@
+id: G6-G-01
+title: "Sod for an L-Shaped Garden"
+course: grade6
+subject: geometry
+domain: "6.G"
+standards: ["6.G.A.1"]
+difficulty: 2
+statement: |
+  A garden has the L-shape shown. All corners are right angles. The left side is 8 m, the bottom is 10 m, the top edge is 6 m, and the right side is 5 m.
+
+  Sod (grass rolls) costs \$4.50 per square meter. How much will it cost to cover the whole garden with sod?
+diagram: L-garden
+skills: [area-composite]
+strategies: [break-subproblems, draw-diagram, auxiliary-line]
+quantities:
+  upper_h: "the height of the step in the L (the missing vertical length)"
+  rect_bottom: "the area of the bottom rectangle"
+  rect_top: "the area of the top rectangle"
+  big: "the area of the full surrounding rectangle"
+  notch_w: "the width of the missing corner"
+  notch: "the area of the missing corner"
+  area: "the total area of the garden"
+steps:
+  - id: a1
+    card: "Find the missing vertical length of the step in the L"
+    gives: upper_h
+    prompt: "The left side is 8 m and the right side is 5 m. How tall is the step in the L (the vertical edge in the middle)?"
+    response: { type: number, answer: 3, unit: m }
+    hints:
+      - "The left side is as tall as the right side plus the step."
+    explanation: "The step is $8 - 5 = 3$ m tall."
+    skill: area-composite
+  - id: a2
+    card: "Find the area of the bottom rectangle (full width)"
+    gives: rect_bottom
+    prompt: "Draw a horizontal line across the L at the height of the right side. What is the area of the bottom rectangle?"
+    response: { type: number, answer: 50, unit: "m²" }
+    hints:
+      - "The bottom rectangle is as wide as the whole garden and as tall as the right side."
+    mistakes:
+      - { answer: 30, kind: computation, feedback: "Check the dimensions: the width is the whole bottom edge." }
+    explanation: "Bottom rectangle: $10 \\times 5 = 50$ m²."
+    skill: area-composite
+    strategy: auxiliary-line
+  - id: a3
+    card: "Find the area of the top rectangle"
+    gives: rect_top
+    needs: [upper_h]
+    prompt: "What is the area of the top rectangle (above your horizontal line)?"
+    response: { type: number, answer: 18, unit: "m²" }
+    ecf: "6 * upper_h"
+    hints:
+      - "Its width is the top edge. Its height is the step you found."
+    mistakes:
+      - { answer: 48, kind: formula, feedback: "6 × 8 uses the full left side. The top piece is only as tall as the step." }
+    explanation: "Top rectangle: $6 \\times 3 = 18$ m²."
+    skill: area-composite
+  - id: a4
+    card: "Add the areas of the pieces"
+    gives: area
+    needs: [rect_bottom, rect_top]
+    prompt: "What is the total area of the garden?"
+    response: { type: number, answer: 68, unit: "m²" }
+    ecf: "rect_bottom + rect_top"
+    hints:
+      - "The two rectangles do not overlap, so their areas add."
+    explanation: "Total area $= 50 + 18 = 68$ m²."
+    skill: area-composite
+  - id: b1
+    card: "Find the area of the full rectangle that surrounds the garden"
+    gives: big
+    prompt: "Imagine completing the L into a full rectangle. What is the area of that rectangle?"
+    response: { type: number, answer: 80, unit: "m²" }
+    hints:
+      - "The full rectangle has the garden’s full width and full height."
+    explanation: "Full rectangle: $10 \\times 8 = 80$ m²."
+    skill: area-composite
+  - id: b2
+    card: "Find the width of the missing corner"
+    gives: notch_w
+    prompt: "How wide is the missing corner piece (the part cut out of the full rectangle)?"
+    response: { type: number, answer: 4, unit: m }
+    hints:
+      - "Compare the bottom edge with the top edge."
+    explanation: "Width of the missing corner $= 10 - 6 = 4$ m."
+  - id: b3
+    card: "Find the area of the missing corner"
+    gives: notch
+    needs: [notch_w, upper_h]
+    prompt: "What is the area of the missing corner piece?"
+    response: { type: number, answer: 12, unit: "m²" }
+    ecf: "notch_w * upper_h"
+    hints:
+      - "The missing corner is a rectangle. You know its width and height."
+    explanation: "Missing corner: $4 \\times 3 = 12$ m²."
+  - id: b4
+    card: "Subtract the missing corner from the full rectangle"
+    gives: area
+    needs: [big, notch]
+    prompt: "What is the area of the garden?"
+    hints:
+      - "The garden is the full rectangle *without* the missing corner."
+    response: { type: number, answer: 68, unit: "m²" }
+    ecf: "big - notch"
+    mistakes:
+      - { answer: 92, kind: strategy, feedback: "You added the missing corner. It is *not* part of the garden, so subtract it." }
+    explanation: "Garden area $= 80 - 12 = 68$ m²."
+pathways:
+  - id: A
+    name: "Split into two rectangles"
+    description: "Decompose the L into a bottom and a top rectangle, then add."
+    steps: [a1, a2, a3, a4]
+  - id: B
+    name: "Complete the rectangle and subtract"
+    description: "Fill in the missing corner to make a big rectangle, then subtract the corner."
+    steps: [b1, b2, a1, b3, b4]
+distractors:
+  - id: d1
+    card: "Add up all six side lengths"
+    why: "that gives the perimeter — the length of a fence — not the area to cover with sod."
+  - id: d2
+    card: "Multiply the two longest sides and use that as the garden’s area"
+    why: "10 × 8 includes the missing corner, which is not part of the garden."
+planHints:
+  - "Area is easier for rectangles. How could you turn the L into rectangles — by cutting, or by filling in?"
+  - "Every rectangle needs a width and a height. Which lengths are not labeled yet?"
+final:
+  prompt: "How much will the sod cost, in dollars?"
+  response: { type: number, answer: 306, unit: dollars }
+  ecf: "4.5 * area"
+  mistakes:
+    - { answer: "68/4.5", kind: formula, feedback: "Each square meter *costs* \\$4.50, so multiply the area by 4.50." }
+  explanation: "Cost $= 68 \\times 4.50 = 306$ dollars."
+verify:
+  prompt: "Check with a different cut: split the L vertically into a 6 m × 8 m piece and a 4 m × 5 m piece. What total area does that give?"
+  response: { type: number, answer: 68, unit: "m²" }
+  explanation: "$6 \\times 8 + 4 \\times 5 = 48 + 20 = 68$ m² — the same area, so the answer is confirmed. ✓"
+reflection: "Different decompositions of the same shape must give the same area. That makes a great self-check."
+solution: |
+  **Method A — split:** bottom rectangle $10 \times 5 = 50$; top rectangle $6 \times (8-5) = 18$; total $68$ m².
+
+  **Method B — subtract:** full rectangle $10 \times 8 = 80$; missing corner $(10-6) \times (8-5) = 12$; total $80 - 12 = 68$ m².
+
+  **Cost:** $68 \times \$4.50 = \$306$.
+source:
+  type: original
+  description: "Original problem written for MathPath, targeting composite-area reasoning in CA CCSSM 6.G.A.1."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

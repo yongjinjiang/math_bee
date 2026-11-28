@@ -1,0 +1,158 @@
+id: G8-EE-01
+title: "Tickets for the School Play"
+course: grade8
+subject: algebra
+domain: "8.EE"
+standards: ["8.EE.C.8c"]
+difficulty: 3
+statement: |
+  A school play sold **150 tickets** and collected **\$1,520**. Adult tickets cost **\$12** and student tickets cost **\$8**.
+
+  How many adult tickets and how many student tickets were sold?
+skills: [systems-linear, linear-equations-one-var]
+strategies: [translate-equation, verify-substitution, known-unknown]
+quantities:
+  vars: "variables for the unknown numbers of tickets"
+  eq_count: "an equation for the number of tickets"
+  eq_money: "an equation for the money collected"
+  s_expr: "the count equation solved for s"
+  scaled: "the count equation multiplied so the s-terms match"
+  one_var: "an equation with only one variable"
+  a_val: "the number of adult tickets"
+steps:
+  - id: s1
+    card: "Define variables for the unknowns"
+    gives: vars
+    prompt: "Which choice of variables is best?"
+    response:
+      type: choice
+      options:
+        - { text: "a = number of adult tickets, s = number of student tickets", correct: true }
+        - { text: "a = 12, s = 8", feedback: "12 and 8 are the known prices. Variables should stand for unknowns.", kind: strategy }
+        - { text: "a = 150, s = 1520", feedback: "Those are the known totals. What does the question ask for?", kind: strategy }
+    explanation: "Let $a$ = number of adult tickets and $s$ = number of student tickets."
+    strategy: known-unknown
+  - id: s2
+    card: "Write an equation for the number of tickets sold"
+    gives: eq_count
+    needs: [vars]
+    prompt: "Write an equation in $a$ and $s$ for the **number** of tickets."
+    hints:
+      - "Every ticket is either an adult ticket or a student ticket."
+    response: { type: equation, answer: "a + s = 150", vars: [a, s] }
+    mistakes:
+      - { answer: "12a + 8s = 150", kind: reading, feedback: "150 is the number of tickets, not dollars. Count tickets, not money." }
+    explanation: "$a + s = 150$."
+    skill: systems-linear
+    strategy: translate-equation
+  - id: s3
+    card: "Write an equation for the money collected"
+    gives: eq_money
+    needs: [vars]
+    prompt: "Write an equation in $a$ and $s$ for the **money** collected."
+    hints:
+      - "Money from adults is (price) × (number of adult tickets). Do the same for students."
+    response: { type: equation, answer: "12a + 8s = 1520", vars: [a, s] }
+    mistakes:
+      - { answer: "8a + 12s = 1520", kind: reading, feedback: "Check which price goes with which kind of ticket." }
+    explanation: "$12a + 8s = 1520$."
+    skill: systems-linear
+    strategy: translate-equation
+  - id: a4
+    card: "Solve the ticket-count equation for s"
+    gives: s_expr
+    needs: [eq_count]
+    prompt: "Rewrite the count equation in the form $s = \\ldots$"
+    hints:
+      - "Subtract $a$ from both sides of the count equation."
+    response: { type: equation, answer: "s = 150 - a", vars: [a, s], solvedFor: s }
+    explanation: "$s = 150 - a$."
+    skill: systems-linear
+  - id: a5
+    card: "Substitute into the money equation to get one equation in one variable"
+    gives: one_var
+    needs: [s_expr, eq_money]
+    prompt: "Substitute your expression for $s$ into the money equation. Write the resulting equation in $a$ only."
+    hints:
+      - "Replace $s$ in the money equation with your expression — keep it in parentheses."
+    response: { type: equation, answer: "12a + 8(150 - a) = 1520", vars: [a] }
+    mistakes:
+      - { answer: "12a + 8*150 - a = 1520", kind: algebra, feedback: "The 8 multiplies the whole expression $(150 - a)$: use parentheses and distribute." }
+    explanation: "$12a + 8(150 - a) = 1520$, which simplifies to $4a = 320$."
+    skill: linear-equations-one-var
+  - id: b4
+    card: "Multiply the ticket-count equation so the s-terms match the money equation"
+    gives: scaled
+    needs: [eq_count]
+    prompt: "Multiply both sides of $a + s = 150$ by the number that makes the $s$-term match $8s$. Write the new equation."
+    hints:
+      - "Which number turns $s$ into $8s$?"
+    response: { type: equation, answer: "8a + 8s = 1200", vars: [a, s] }
+    mistakes:
+      - { answer: "8a + 8s = 150", kind: algebra, feedback: "Multiply *both* sides of the equation by 8." }
+    explanation: "$8a + 8s = 1200$."
+    skill: systems-linear
+  - id: b5
+    card: "Subtract the equations to eliminate s"
+    gives: one_var
+    needs: [scaled, eq_money]
+    prompt: "Subtract $8a + 8s = 1200$ from $12a + 8s = 1520$. Write the resulting equation."
+    hints:
+      - "The $8s$ terms are equal, so subtracting makes them disappear."
+    response: { type: equation, answer: "4a = 320", vars: [a] }
+    mistakes:
+      - { answer: "20a = 2720", kind: algebra, feedback: "Adding the equations doesn’t eliminate $s$. Subtract them." }
+    explanation: "$(12a - 8a) + (8s - 8s) = 1520 - 1200$, so $4a = 320$."
+    skill: systems-linear
+  - id: s6
+    card: "Solve for the number of adult tickets"
+    gives: a_val
+    needs: [one_var]
+    prompt: "Solve your one-variable equation. How many adult tickets were sold?"
+    hints:
+      - "Simplify first if needed, then divide both sides by the coefficient of $a$."
+    response: { type: number, answer: 80, form: integer }
+    explanation: "$4a = 320 \\Rightarrow a = 80$."
+    skill: linear-equations-one-var
+pathways:
+  - id: A
+    name: "Substitution"
+    steps: [s1, s2, s3, a4, a5, s6]
+  - id: B
+    name: "Elimination"
+    steps: [s1, s2, s3, b4, b5, s6]
+distractors:
+  - id: d1
+    card: "Divide \\$1,520 by 150 to find the price of one ticket"
+    why: "there are two different prices. The average price (about \\$10.13) does not tell you how many of each kind were sold."
+  - id: d2
+    card: "Assume half the tickets were adult tickets"
+    why: "nothing says the tickets were split evenly — and 75 × 12 + 75 × 8 = \\$1,500, not \\$1,520."
+planHints:
+  - "Two unknowns need two equations. What two facts does the problem give?"
+  - "Whatever method you use, you need one equation with only one variable before you can solve."
+final:
+  prompt: "How many adult tickets and student tickets were sold?"
+  response: { type: tuple, labels: ["adult tickets", "student tickets"], answer: [80, 70] }
+  needs: [a_val, eq_count]
+  explanation: "$a = 80$ and $s = 150 - 80 = 70$: **80 adult** and **70 student** tickets."
+verify:
+  prompt: "Check in the money equation: what is $12 \\times 80 + 8 \\times 70$?"
+  response: { type: number, answer: 1520, unit: dollars }
+  explanation: "$960 + 560 = 1520$ ✓, and $80 + 70 = 150$ ✓. Both conditions hold."
+reflection: "Substitution and elimination are two roads to the same place: one equation in one unknown."
+solution: |
+  Let $a$ = adult tickets, $s$ = student tickets.
+  $$a + s = 150,\qquad 12a + 8s = 1520.$$
+  **Substitution:** $s = 150 - a$, so $12a + 8(150 - a) = 1520 \Rightarrow 4a + 1200 = 1520 \Rightarrow a = 80$.
+
+  **Elimination:** $8a + 8s = 1200$; subtract from the money equation: $4a = 320 \Rightarrow a = 80$.
+
+  Then $s = 70$. **80 adult and 70 student tickets.**
+source:
+  type: original
+  description: "Original problem written for MathPath on solving systems of linear equations in context (CA CCSSM 8.EE.C.8c)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

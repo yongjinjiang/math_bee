@@ -1,0 +1,136 @@
+id: G6-NS-01
+title: "Packing Identical Supply Kits"
+course: grade6
+subject: logic
+domain: "6.NS"
+standards: ["6.NS.B.4"]
+difficulty: 2
+statement: |
+  Ms. Rivera has **48 pencils** and **36 erasers**. She wants to pack them into identical supply kits, using every pencil and every eraser with nothing left over.
+
+  What is the **greatest** number of kits she can make, and how many pencils and erasers will be in each kit?
+skills: [gcf-lcm, prime-factorization]
+strategies: [organized-list, known-unknown]
+quantities:
+  f48: "the prime factorization of 48"
+  f36: "the prime factorization of 36"
+  factors36: "the list of factors of 36"
+  kits: "the greatest number of kits (the GCF)"
+  pencils: "the number of pencils per kit"
+  erasers: "the number of erasers per kit"
+steps:
+  - id: a1
+    card: "Write the prime factorization of 48"
+    gives: f48
+    prompt: "Write 48 as a product of primes (for example `2^3 * 5`)."
+    response: { type: expression, answer: "2^4 * 3", vars: [], form: primeFactorization }
+    hints:
+      - "Start a factor tree: 48 = 6 × 8. Keep splitting until every branch is prime."
+    explanation: "$48 = 6 \\times 8 = (2 \\cdot 3)(2 \\cdot 2 \\cdot 2) = 2^4 \\cdot 3$."
+    skill: prime-factorization
+  - id: a2
+    card: "Write the prime factorization of 36"
+    gives: f36
+    prompt: "Write 36 as a product of primes."
+    response: { type: expression, answer: "2^2 * 3^2", vars: [], form: primeFactorization }
+    hints:
+      - "36 = 4 × 9. Can 4 and 9 be split further?"
+    explanation: "$36 = 4 \\times 9 = 2^2 \\cdot 3^2$."
+    skill: prime-factorization
+  - id: a3
+    card: "Use the factorizations to find the greatest common factor"
+    gives: kits
+    needs: [f48, f36]
+    prompt: "Take each prime that appears in **both** factorizations, with the smaller exponent. What is the GCF of 48 and 36?"
+    response: { type: number, answer: 12, form: integer }
+    hints:
+      - "Both numbers contain some 2s and some 3s. How many of each do they share?"
+      - "They share $2^2$ and $3^1$."
+    mistakes:
+      - { answer: 144, kind: strategy, feedback: "144 is the least common *multiple*. Splitting things into groups needs a common *factor*." }
+      - { answer: 6, kind: computation, feedback: "6 divides both numbers, but is it the *greatest* common factor? Check the powers of 2." }
+    explanation: "Shared primes: $2^2$ and $3$. GCF $= 2^2 \\cdot 3 = 12$."
+    skill: gcf-lcm
+  - id: b1
+    card: "List all the factors of 36"
+    gives: factors36
+    prompt: "List every factor of 36, separated by commas."
+    response: { type: set, answer: [1, 2, 3, 4, 6, 9, 12, 18, 36] }
+    hints:
+      - "Work in pairs: 1 × 36, 2 × 18, …"
+    explanation: "Factor pairs: $1 \\times 36$, $2 \\times 18$, $3 \\times 12$, $4 \\times 9$, $6 \\times 6$. Factors: 1, 2, 3, 4, 6, 9, 12, 18, 36."
+    skill: gcf-lcm
+    strategy: organized-list
+  - id: b2
+    card: "Find the largest factor of 36 that also divides 48"
+    gives: kits
+    needs: [factors36]
+    prompt: "Starting from the largest, test which factor of 36 also divides 48 exactly. What is it?"
+    response: { type: number, answer: 12, form: integer }
+    hints:
+      - "36 and 18 do not divide 48. Keep going down the list."
+    mistakes:
+      - { answer: 6, kind: computation, feedback: "6 works, but there is a larger factor of 36 that also divides 48." }
+    explanation: "$48 \\div 36$ and $48 \\div 18$ are not whole numbers, but $48 \\div 12 = 4$. So the GCF is 12."
+    skill: gcf-lcm
+  - id: s4
+    card: "Find the number of pencils in each kit"
+    gives: pencils
+    needs: [kits]
+    prompt: "How many pencils go in each kit?"
+    response: { type: number, answer: 4 }
+    ecf: "48 / kits"
+    hints:
+      - "Share the pencils equally among the kits."
+    explanation: "$48 \\div 12 = 4$ pencils per kit."
+  - id: s5
+    card: "Find the number of erasers in each kit"
+    gives: erasers
+    needs: [kits]
+    prompt: "How many erasers go in each kit?"
+    response: { type: number, answer: 3 }
+    ecf: "36 / kits"
+    hints:
+      - "Share the erasers equally among the kits."
+    explanation: "$36 \\div 12 = 3$ erasers per kit."
+pathways:
+  - id: A
+    name: "Prime factorization"
+    steps: [a1, a2, a3, s4, s5]
+  - id: B
+    name: "List the factors"
+    steps: [b1, b2, s4, s5]
+distractors:
+  - id: d1
+    card: "Find the least common multiple of 48 and 36"
+    why: "the LCM is for *building up* to a common amount. Here you are *splitting* 48 and 36 into equal groups, which needs a common factor."
+  - id: d2
+    card: "Divide 48 by 36"
+    why: "dividing one total by the other does not tell you how many identical kits can be made."
+planHints:
+  - "“Identical kits with nothing left over” means the number of kits must divide both 48 and 36."
+  - "Find the number of kits first; the contents of each kit depend on it."
+final:
+  prompt: "Answer the question: how many kits, and what is in each kit?"
+  response: { type: tuple, labels: ["number of kits", "pencils per kit", "erasers per kit"], answer: [12, 4, 3] }
+  needs: [kits, pencils, erasers]
+  explanation: "She can make **12 kits**, each with **4 pencils and 3 erasers**."
+verify:
+  prompt: "Check that nothing is left over. How many pencils and erasers do 12 kits use in total?"
+  response: { type: tuple, labels: ["pencils used", "erasers used"], answer: [48, 36] }
+  explanation: "$12 \\times 4 = 48$ pencils and $12 \\times 3 = 36$ erasers — everything is used. ✓"
+reflection: "Ask yourself: am I splitting into equal groups (GCF) or waiting for cycles to line up (LCM)?"
+solution: |
+  The number of kits must be a common factor of 48 and 36; the greatest number of kits is the **GCF**.
+
+  - Prime factorizations: $48 = 2^4 \cdot 3$, $36 = 2^2 \cdot 3^2$, so GCF $= 2^2 \cdot 3 = 12$.
+  - (Or: list factors of 36 — 1, 2, 3, 4, 6, 9, 12, 18, 36 — and pick the largest that divides 48: 12.)
+
+  Each kit: $48 \div 12 = 4$ pencils and $36 \div 12 = 3$ erasers.
+source:
+  type: original
+  description: "Original problem written for MathPath on the GCF application described in CA CCSSM 6.NS.B.4."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

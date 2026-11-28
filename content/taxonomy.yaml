@@ -1,0 +1,276 @@
+# MathPath curriculum taxonomy.
+# Structure follows the California Common Core State Standards for Mathematics
+# (CA CCSSM, adopted 2010, modified 2013): grade-level domains for Grades 6-8, and
+# conceptual-category domains for the high-school Integrated Math pathway.
+# Standard codes (e.g. 7.RP.A.3, A-CED.A.1) are the official CCSS identifiers.
+# Courses with status "planned" show in the app as "coming later".
+
+subjects:
+  - { id: number,     name: "Number Systems & Arithmetic",    color: "#3b82f6" }
+  - { id: ratios,     name: "Ratios & Proportional Reasoning", color: "#f59e0b" }
+  - { id: algebra,    name: "Algebra & Functions",            color: "#8b5cf6" }
+  - { id: geometry,   name: "Geometry",                       color: "#10b981" }
+  - { id: statistics, name: "Statistics & Probability",       color: "#ec4899" }
+  - { id: logic,      name: "Number Theory & Logic",          color: "#ef4444" }
+
+courses:
+  - id: grade6
+    name: "Grade 6 Mathematics"
+    shortName: "Grade 6"
+    gradeBand: "Grade 6"
+    order: 6
+    status: active
+    description: "Ratios and rates, dividing fractions, negative numbers, expressions and one-step equations, area and volume, and the first ideas of statistical variability."
+    domains:
+      - code: "6.RP"
+        name: "Ratios and Proportional Relationships"
+        subject: ratios
+        overview: |
+          A **ratio** compares two quantities, like 3 cups of flour for every 2 cups of sugar. Equivalent ratios describe the *same* relationship at different sizes, and a **unit rate** tells you how much of one quantity there is for *one* of the other. Tape diagrams, double number lines and tables are tools for seeing those relationships.
+        keyIdeas:
+          - "A ratio $a:b$ means “for every $a$ of one thing there are $b$ of the other.”"
+          - "Multiplying or dividing both parts of a ratio by the same number gives an equivalent ratio."
+          - "A unit rate is the amount for 1 unit, e.g. dollars per item."
+          - "Percent is a rate per 100."
+      - code: "6.NS"
+        name: "The Number System"
+        subject: number
+        overview: |
+          Grade 6 completes division of fractions and fluency with multi-digit decimals, introduces negative numbers on the number line, and uses **factors and multiples** — including the greatest common factor (GCF) and least common multiple (LCM) — to solve problems.
+        keyIdeas:
+          - "Every whole number greater than 1 is either prime or a product of primes in exactly one way."
+          - "The GCF is the largest number that divides two numbers; the LCM is the smallest number both divide."
+          - "Negative numbers are the opposites of positive numbers; absolute value is distance from 0."
+      - code: "6.EE"
+        name: "Expressions and Equations"
+        subject: algebra
+        overview: |
+          Letters stand for numbers. You will write and evaluate expressions, recognize equivalent expressions, and solve one-step equations such as $x + p = q$ and $px = q$.
+        keyIdeas:
+          - "A variable stands for a number that can change or is unknown."
+          - "Equivalent expressions have the same value for every value of the variable."
+          - "Solving an equation means finding the value that makes it true."
+      - code: "6.G"
+        name: "Geometry"
+        subject: geometry
+        overview: |
+          Find the area of triangles, quadrilaterals and other polygons by **composing** them from rectangles and triangles or **decomposing** them into simpler shapes. Find volumes of right rectangular prisms and use nets to find surface area.
+        keyIdeas:
+          - "Area is additive: the area of a figure is the sum of the areas of non-overlapping pieces."
+          - "Sometimes it is easier to subtract: (big shape) − (missing piece)."
+          - "Volume of a rectangular prism: $V = \\ell w h$."
+      - code: "6.SP"
+        name: "Statistics and Probability"
+        subject: statistics
+        overview: |
+          A statistical question anticipates variability. Data sets are described by a **center** (mean, median) and a **spread** (range, interquartile range, mean absolute deviation).
+        keyIdeas:
+          - "Mean = (sum of the values) ÷ (number of values), so sum = mean × count."
+          - "The median is the middle value of an ordered data set."
+          - "Measures of spread describe how much the data vary."
+
+  - id: grade7
+    name: "Grade 7 Mathematics"
+    shortName: "Grade 7"
+    gradeBand: "Grade 7"
+    order: 7
+    status: active
+    description: "Proportional relationships, percent, operations with rational numbers, multi-step equations and inequalities, scale drawings, circles, and probability."
+    domains:
+      - code: "7.RP"
+        name: "Ratios and Proportional Relationships"
+        subject: ratios
+        overview: |
+          Proportional relationships have a constant of proportionality $k$ with $y = kx$. Percent problems — tax, tips, markups, discounts, percent change — are proportional reasoning in disguise.
+        keyIdeas:
+          - "Increasing by $p\\%$ multiplies by $(1 + p/100)$; decreasing multiplies by $(1 - p/100)$."
+          - "Percents of different wholes cannot simply be added or subtracted."
+      - code: "7.NS"
+        name: "The Number System"
+        subject: number
+        overview: |
+          Add, subtract, multiply and divide rational numbers (positive and negative fractions and decimals), and solve real-world problems with them.
+        keyIdeas:
+          - "Subtracting a number is adding its opposite."
+          - "The product of two negatives is positive."
+      - code: "7.EE"
+        name: "Expressions and Equations"
+        subject: algebra
+        overview: |
+          Use properties of operations to rewrite expressions, and solve real-world problems with equations of the form $px + q = r$ and inequalities of the form $px + q > r$.
+        keyIdeas:
+          - "Undo operations in reverse order to isolate the variable."
+          - "Multiplying or dividing an inequality by a negative number reverses its direction."
+          - "Always interpret the solution in context (e.g. whole numbers of objects)."
+      - code: "7.G"
+        name: "Geometry"
+        subject: geometry
+        overview: |
+          Scale drawings, constructions, angle relationships, the circumference and area of circles, and surface area and volume of prisms.
+        keyIdeas:
+          - "$C = \\pi d = 2\\pi r$ and $A = \\pi r^2$."
+          - "Supplementary angles sum to $180^\\circ$; complementary to $90^\\circ$."
+      - code: "7.SP"
+        name: "Statistics and Probability"
+        subject: statistics
+        overview: |
+          Use random samples to draw inferences, compare populations, and find probabilities of simple and **compound events** using organized lists, tables, tree diagrams and simulation.
+        keyIdeas:
+          - "For equally likely outcomes, $P(\\text{event}) = \\dfrac{\\text{favorable outcomes}}{\\text{total outcomes}}$."
+          - "An organized list or table makes sure no outcome is missed or counted twice."
+
+  - id: grade8
+    name: "Grade 8 Mathematics"
+    shortName: "Grade 8"
+    gradeBand: "Grade 8"
+    order: 8
+    status: active
+    description: "Irrational numbers, exponents and roots, linear equations and systems, functions, transformations, the Pythagorean Theorem, and bivariate data."
+    domains:
+      - code: "8.NS"
+        name: "The Number System"
+        subject: number
+        overview: |
+          Every number has a decimal expansion. Rational numbers have decimals that terminate or repeat; numbers like $\sqrt{2}$ and $\pi$ are **irrational**.
+        keyIdeas:
+          - "A repeating decimal can always be converted to a fraction."
+          - "Irrational numbers can be approximated by rational numbers."
+      - code: "8.EE"
+        name: "Expressions and Equations"
+        subject: algebra
+        overview: |
+          Integer exponents, square and cube roots, scientific notation, proportional relationships and slope, linear equations in one variable, and **systems of two linear equations**.
+        keyIdeas:
+          - "A solution of a system satisfies both equations at once — where the graphs intersect."
+          - "Systems can be solved by substitution, by elimination, or by graphing."
+      - code: "8.F"
+        name: "Functions"
+        subject: algebra
+        overview: |
+          A function assigns exactly one output to each input. Linear functions $y = mx + b$ have a constant **rate of change** $m$ and an **initial value** $b$.
+        keyIdeas:
+          - "Slope = change in output ÷ change in input."
+          - "The initial value is the output when the input is 0."
+      - code: "8.G"
+        name: "Geometry"
+        subject: geometry
+        overview: |
+          Transformations, congruence and similarity, angle facts, the **Pythagorean Theorem** and its converse, and volumes of cylinders, cones and spheres.
+        keyIdeas:
+          - "In a right triangle with legs $a$, $b$ and hypotenuse $c$: $a^2 + b^2 = c^2$."
+          - "The hypotenuse is always the longest side, opposite the right angle."
+      - code: "8.SP"
+        name: "Statistics and Probability"
+        subject: statistics
+        overview: |
+          Scatter plots, lines of fit, and two-way tables for patterns of association in bivariate data.
+        keyIdeas:
+          - "A line of fit summarizes a linear association."
+
+  - id: im1
+    name: "Integrated Math I"
+    shortName: "Int. Math I"
+    gradeBand: "Grade 9"
+    order: 9
+    status: active
+    description: "Quantities and units, linear and exponential relationships, linear equations and inequalities, congruence through transformations, coordinate geometry, and descriptive statistics."
+    domains:
+      - code: "N-Q"
+        name: "Quantities"
+        subject: number
+        overview: |
+          Reason quantitatively: use units to understand problems, choose appropriate scales, and report answers with appropriate precision.
+        keyIdeas:
+          - "Units can be multiplied and divided like numbers (dimensional analysis)."
+      - code: "A-SSE"
+        name: "Seeing Structure in Expressions"
+        subject: algebra
+        overview: |
+          Interpret the parts of an expression — terms, factors, coefficients — in terms of a context.
+        keyIdeas:
+          - "The structure of an expression can reveal a property of what it describes."
+      - code: "A-CED"
+        name: "Creating Equations"
+        subject: algebra
+        overview: |
+          Create equations and inequalities in one or more variables that describe relationships, and use them to solve problems.
+        keyIdeas:
+          - "Name your unknown clearly before writing an equation."
+          - "Consecutive integers: $n, n+1, n+2$; consecutive odd or even integers: $n, n+2, n+4$."
+      - code: "A-REI"
+        name: "Reasoning with Equations and Inequalities"
+        subject: algebra
+        overview: |
+          Explain each step in solving an equation as following from the previous one, and solve linear equations, inequalities and systems.
+        keyIdeas:
+          - "Each step of solving produces an equivalent equation — one with the same solutions."
+      - code: "F-IF"
+        name: "Interpreting Functions"
+        subject: algebra
+        overview: |
+          Use function notation, interpret functions in context, and relate a function's graph, table and formula.
+        keyIdeas:
+          - "$f(x)$ is the output of $f$ for input $x$."
+      - code: "F-BF"
+        name: "Building Functions"
+        subject: algebra
+        overview: |
+          Write functions — including arithmetic and geometric sequences — that describe a relationship.
+        keyIdeas:
+          - "Arithmetic sequences add a constant; geometric sequences multiply by a constant."
+      - code: "F-LE"
+        name: "Linear and Exponential Models"
+        subject: algebra
+        overview: |
+          Linear functions grow by **equal differences** over equal intervals; exponential functions grow by **equal factors**. An exponentially increasing quantity eventually exceeds any linearly increasing one.
+        keyIdeas:
+          - "Linear: $f(n) = a + dn$. Exponential: $g(n) = a \\cdot b^n$."
+          - "Exponential growth starts slowly, then overtakes linear growth."
+      - code: "G-CO"
+        name: "Congruence"
+        subject: geometry
+        overview: |
+          Rigid motions (translations, rotations, reflections) define congruence. Prove theorems about lines, angles, triangles and parallelograms.
+        keyIdeas:
+          - "Congruent figures can be mapped onto each other by rigid motions."
+      - code: "G-GPE"
+        name: "Expressing Geometric Properties with Equations"
+        subject: geometry
+        overview: |
+          Use coordinates to prove simple geometric theorems: distances show congruent sides, slopes show parallel or perpendicular lines.
+        keyIdeas:
+          - "Distance: $d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$."
+          - "Parallel lines have equal slopes; perpendicular lines have slopes whose product is $-1$."
+      - code: "S-ID"
+        name: "Interpreting Categorical and Quantitative Data"
+        subject: statistics
+        overview: |
+          Summarize, represent and interpret data on one or two variables; fit linear models and interpret slope and intercept.
+        keyIdeas:
+          - "Correlation is not causation."
+
+  # ---- Planned courses: the architecture supports them; content will be added later ----
+  - id: im2
+    name: "Integrated Math II"
+    shortName: "Int. Math II"
+    gradeBand: "Grade 10"
+    order: 10
+    status: planned
+    description: "Quadratic functions and equations, similarity and right-triangle trigonometry, circles, and probability."
+    domains: []
+  - id: im3
+    name: "Integrated Math III"
+    shortName: "Int. Math III"
+    gradeBand: "Grade 11"
+    order: 11
+    status: planned
+    description: "Polynomial, rational, logarithmic and trigonometric functions, and statistical inference."
+    domains: []
+  - id: alg2
+    name: "Algebra II"
+    shortName: "Algebra II"
+    gradeBand: "Grade 10–11"
+    order: 12
+    status: planned
+    description: "Traditional-pathway Algebra II: polynomials, rational and radical functions, exponentials and logarithms, trigonometric functions."
+    domains: []

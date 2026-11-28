@@ -1,0 +1,108 @@
+id: G7-SP-01
+title: "Rolling for a Big Sum"
+course: grade7
+subject: statistics
+domain: "7.SP"
+standards: ["7.SP.C.8a", "7.SP.C.8b"]
+difficulty: 3
+statement: |
+  Two fair number cubes, each numbered 1 to 6, are rolled. You win if the **sum is 9 or more**.
+
+  What is the probability of winning? Write it as a fraction in simplest form.
+skills: [compound-probability, equivalent-fractions]
+strategies: [organized-list, consider-cases, estimate-check]
+quantities:
+  total: "the total number of equally likely outcomes"
+  counts: "the number of outcomes for each winning sum"
+  fav: "the number of winning outcomes"
+  prob: "the probability as favorable ÷ total"
+steps:
+  - id: s1
+    card: "Find the total number of equally likely outcomes"
+    gives: total
+    prompt: "How many different ordered outcomes (first cube, second cube) are possible?"
+    response: { type: number, answer: 36 }
+    hints:
+      - "Each of the 6 results on the first cube can pair with each of the 6 results on the second."
+    mistakes:
+      - { answer: 11, kind: strategy, feedback: "There are 11 possible *sums*, but they are not equally likely. Count ordered outcomes like (3, 6) and (6, 3)." }
+      - { answer: 12, kind: formula, feedback: "6 + 6 adds the faces. Each face of the first cube pairs with *every* face of the second: multiply." }
+    explanation: "$6 \\times 6 = 36$ equally likely outcomes."
+    skill: compound-probability
+  - id: s2
+    card: "Count the outcomes for each winning sum, case by case"
+    gives: counts
+    prompt: "How many ordered outcomes give each sum?"
+    response: { type: tuple, labels: ["sum 9", "sum 10", "sum 11", "sum 12"], answer: [4, 3, 2, 1] }
+    hints:
+      - "For a sum of 9, the first cube can show 3, 4, 5 or 6. What must the second cube show each time?"
+      - "Remember (4, 5) and (5, 4) are different outcomes."
+    mistakes:
+      - { answer: "2, 2, 1, 1", kind: strategy, feedback: "It looks like (3, 6) and (6, 3) were counted as one outcome. They are different outcomes." }
+    explanation: "Sum 9: (3,6), (4,5), (5,4), (6,3). Sum 10: (4,6), (5,5), (6,4). Sum 11: (5,6), (6,5). Sum 12: (6,6). Counts: 4, 3, 2, 1."
+    skill: compound-probability
+    strategy: consider-cases
+  - id: s3
+    card: "Add the cases to get the number of winning outcomes"
+    gives: fav
+    needs: [counts]
+    prompt: "How many outcomes win?"
+    hints:
+      - "Combine the counts from every winning case."
+    response: { type: number, answer: 10 }
+    explanation: "$4 + 3 + 2 + 1 = 10$ winning outcomes."
+  - id: s4
+    card: "Divide favorable outcomes by total outcomes"
+    gives: prob
+    needs: [fav, total]
+    prompt: "Write the probability as (winning outcomes) ÷ (total outcomes). Any equivalent fraction is fine for now."
+    hints:
+      - "Probability = (number of favorable outcomes) ÷ (number of possible outcomes)."
+    response: { type: number, answer: "10/36" }
+    ecf: "fav / total"
+    mistakes:
+      - { answer: "36/10", kind: formula, feedback: "That is greater than 1, so it cannot be a probability. Put the favorable outcomes on top." }
+    explanation: "$P = \\dfrac{10}{36}$."
+    skill: compound-probability
+pathways:
+  - id: A
+    name: "Count by cases"
+    steps: [s1, s2, s3, s4]
+distractors:
+  - id: d1
+    card: "List the possible sums 2 through 12 and treat them as equally likely"
+    why: "the 11 sums are not equally likely — a sum of 7 happens 6 ways but a sum of 12 only one way."
+  - id: d2
+    card: "Find the probability that both cubes show more than 4"
+    why: "that misses winning outcomes such as (6, 3) and (4, 5)."
+planHints:
+  - "A probability needs two counts. What are they?"
+  - "Counting is easier if you split the winning outcomes into cases."
+final:
+  prompt: "What is the probability of winning, as a fraction in simplest form?"
+  response: { type: number, answer: "5/18", form: simplestFraction }
+  ecf: "prob"
+  explanation: "$\\dfrac{10}{36} = \\dfrac{5}{18}$ (divide by 2)."
+verify:
+  prompt: "Is your answer reasonable?"
+  response:
+    type: choice
+    options:
+      - { text: "Yes — it is between 0 and 1, and since big sums are harder to roll, a chance below 1/2 makes sense.", correct: true }
+      - { text: "No — a fair game should always have a probability of 1/2.", feedback: "“Fair cubes” means each face is equally likely, not that every game is 50–50.", kind: reading }
+      - { text: "It can’t be checked without rolling dice.", feedback: "Estimation and the complement give a quick check without rolling.", kind: strategy }
+  explanation: "The probability is between 0 and 1 and less than 1/2. Complement check: $36 - 10 = 26$ outcomes have a sum of 8 or less, and $\\tfrac{26}{36} + \\tfrac{10}{36} = 1$. ✓"
+reflection: "In probability, organizing outcomes systematically (a table or cases) prevents missing or double-counting."
+solution: |
+  There are $6 \times 6 = 36$ equally likely ordered outcomes.
+
+  Winning cases: sum 9 → 4 ways; sum 10 → 3; sum 11 → 2; sum 12 → 1. Total 10.
+
+  $P(\text{win}) = \dfrac{10}{36} = \dfrac{5}{18}$.
+source:
+  type: original
+  description: "Original problem written for MathPath on compound-event probability with organized lists (CA CCSSM 7.SP.C.8)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

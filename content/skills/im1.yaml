@@ -1,0 +1,151 @@
+# Skill Bank — Integrated Math I. Original explanations written for MathPath, aligned to CA CCSSM.
+
+skills:
+  - id: writing-linear-equations
+    name: "Creating equations from a context"
+    course: im1
+    domain: "A-CED"
+    standards: ["A-CED.A.1"]
+    summary: "Define a variable precisely, express every quantity in terms of it, and write the condition as an equation."
+    explanation: |
+      1. **Define** the variable precisely (“let $n$ be the smallest of the three integers”).
+      2. **Express** the other quantities using it (the next odd integers are $n+2$ and $n+4$).
+      3. **Write** the stated condition as an equation, then solve and interpret.
+
+      The choice of variable matters: choosing the *middle* value of a symmetric set often gives a simpler equation.
+    formulas:
+      - 'consecutive integers: $n, n+1, n+2$'
+      - 'consecutive odd (or even) integers: $n, n+2, n+4$'
+    whenToUse:
+      - "Any word problem with one unknown quantity and relationships described in words."
+    examples:
+      - problem: "The sum of two consecutive even integers is 86. Find them."
+        solution: |
+          Let $n$ be the smaller. $n + (n + 2) = 86 \Rightarrow 2n = 84 \Rightarrow n = 42$. The integers are 42 and 44.
+    mistakes:
+      - "Writing consecutive odd integers as $n, n+1, n+2$."
+      - "Answering with $n$ when the question asks for a different quantity (such as the largest)."
+    prerequisites: [two-step-equations]
+    strategies: [translate-equation, use-symmetry, verify-substitution]
+
+  - id: solving-linear-equations
+    name: "Reasoning with linear equations"
+    course: im1
+    domain: "A-REI"
+    standards: ["A-REI.A.1", "A-REI.B.3"]
+    summary: "Justify each solving step: each one produces an equivalent equation."
+    explanation: |
+      Every legal step — adding the same quantity to both sides, multiplying both sides by the same non-zero number, combining like terms — keeps the **solution set** unchanged. Writing a reason next to each step is the beginning of mathematical proof.
+    whenToUse:
+      - "Solving and explaining any linear equation."
+    examples:
+      - problem: "Solve $3n + 6 = 183$ and justify each step."
+        solution: |
+          Subtract 6 from both sides (subtraction property of equality): $3n = 177$. Divide both sides by 3 (division property): $n = 59$.
+    mistakes:
+      - "Changing only one side of the equation."
+      - "Dividing only one term on a side by the coefficient."
+    prerequisites: [linear-equations-one-var]
+    strategies: [work-backward, verify-substitution]
+
+  - id: exponential-vs-linear
+    name: "Comparing linear and exponential growth"
+    course: im1
+    domain: "F-LE"
+    standards: ["F-LE.A.1", "F-LE.A.2", "F-LE.A.3"]
+    summary: "Linear growth adds a constant; exponential growth multiplies by a constant — and eventually wins."
+    explanation: |
+      - **Linear:** $f(n) = a + dn$ — equal *differences* over equal intervals.
+      - **Exponential:** $g(n) = a \cdot b^n$ ($b > 1$) — equal *factors* over equal intervals.
+
+      An increasing exponential function eventually exceeds any linear function, even one that starts higher. To find *when*, make a table of values for whole-number inputs.
+    formulas:
+      - '$f(n) = a + dn$'
+      - '$g(n) = a \cdot b^n$'
+    whenToUse:
+      - "Comparing plans, populations, savings, or anything described as “adds” versus “doubles / grows by a percent”."
+    examples:
+      - problem: "Which grows faster eventually: $f(n) = 1000 + 100n$ or $g(n) = 2^n$?"
+        solution: |
+          $g$. At $n = 13$: $f = 2300$, $g = 8192$. After that the gap only widens.
+    mistakes:
+      - "Writing $25 \\cdot 2n$ (linear) instead of $25 \\cdot 2^n$ (exponential)."
+      - "Answering with the month they are equal when the question asks when one *exceeds* the other."
+    prerequisites: [linear-function-model]
+    strategies: [organized-list, find-pattern]
+
+  - id: coordinate-distance
+    name: "The distance formula"
+    course: im1
+    domain: "G-GPE"
+    standards: ["G-GPE.B.7", "G-GPE.B.4"]
+    summary: "Distance between points is the Pythagorean Theorem on the coordinate grid."
+    explanation: |
+      The horizontal and vertical changes between two points are the legs of a right triangle; the segment is its hypotenuse:
+      $$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.$$
+    formulas:
+      - '$d = \sqrt{\Delta x^2 + \Delta y^2}$'
+    whenToUse:
+      - "Showing sides are congruent; finding perimeters of figures on a grid."
+    examples:
+      - problem: "Find the distance from $(1, 1)$ to $(5, 2)$."
+        solution: |
+          $\Delta x = 4$, $\Delta y = 1$: $d = \sqrt{16 + 1} = \sqrt{17}$.
+    mistakes:
+      - "Adding the coordinate differences without squaring."
+      - "Forgetting the square root."
+    prerequisites: [pythagorean-theorem]
+    strategies: [draw-diagram]
+
+  - id: slope-parallel-perpendicular
+    name: "Slopes of parallel and perpendicular lines"
+    course: im1
+    domain: "G-GPE"
+    standards: ["G-GPE.B.5"]
+    summary: "Parallel lines have equal slopes; perpendicular lines have slopes with product −1."
+    explanation: |
+      Non-vertical lines with slopes $m_1$, $m_2$ are
+      - **parallel** if $m_1 = m_2$;
+      - **perpendicular** if $m_1 \cdot m_2 = -1$ (negative reciprocals).
+    formulas:
+      - '$m_1 m_2 = -1 \iff$ perpendicular'
+    whenToUse:
+      - "Deciding whether a quadrilateral has right angles or parallel sides."
+    examples:
+      - problem: "Are lines with slopes $\\tfrac23$ and $-\\tfrac32$ perpendicular?"
+        solution: |
+          $\tfrac23 \cdot \left(-\tfrac32\right) = -1$, so yes.
+    mistakes:
+      - "Thinking reciprocal slopes (like 1/4 and 4) are perpendicular — the sign must change too."
+    prerequisites: [slope-rate-of-change]
+    strategies: [known-unknown]
+
+  - id: quadrilateral-coordinate-proof
+    name: "Classifying quadrilaterals with coordinates"
+    course: im1
+    domain: "G-GPE"
+    standards: ["G-GPE.B.4"]
+    summary: "Use side lengths and slopes to prove what kind of quadrilateral a figure is."
+    explanation: |
+      Decide which **properties** define each shape, then compute them:
+
+      | Shape | Sufficient evidence |
+      |---|---|
+      | Parallelogram | both pairs of opposite sides parallel |
+      | Rhombus | four congruent sides |
+      | Rectangle | parallelogram with one right angle |
+      | Square | rhombus with one right angle |
+
+      Lengths come from the distance formula; right angles from perpendicular slopes.
+    whenToUse:
+      - "“Prove that ABCD is a …” on a coordinate grid."
+    examples:
+      - problem: "Is $(0,0), (3,0), (3,3), (0,3)$ a square?"
+        solution: |
+          All four sides have length 3 (rhombus) and the sides are horizontal and vertical, so the angles are right angles. It is a square.
+    mistakes:
+      - "Concluding “square” from equal sides alone — a rhombus also has equal sides."
+      - "Judging from the picture instead of computing."
+    prerequisites: [coordinate-distance, slope-parallel-perpendicular]
+    strategies: [break-subproblems, verify-substitution]
+    diagram: "rhombus"

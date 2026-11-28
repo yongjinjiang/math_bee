@@ -1,0 +1,90 @@
+id: G8-NS-01
+title: "Catching a Repeating Decimal"
+course: grade8
+subject: number
+domain: "8.NS"
+standards: ["8.NS.A.1"]
+difficulty: 3
+statement: |
+  Write the repeating decimal
+  $$0.\overline{36} = 0.363636\ldots$$
+  as a fraction in simplest form.
+skills: [repeating-decimals, equivalent-fractions]
+strategies: [invariant, find-pattern]
+quantities:
+  mult: "the right power of 10 to multiply by"
+  eq: "an equation without the repeating part"
+  frac: "a fraction equal to the decimal"
+steps:
+  - id: s1
+    card: "Choose the power of 10 that shifts one full repeating block"
+    gives: mult
+    prompt: "Let $x = 0.363636\\ldots$ Which number should you multiply $x$ by?"
+    response:
+      type: choice
+      options:
+        - { text: "100, because the repeating block “36” has two digits.", correct: true }
+        - { text: "10, because there is one decimal point.", feedback: "10x = 3.6363… — its tail 0.6363… does not match 0.3636…, so subtracting won’t cancel it.", kind: strategy }
+        - { text: "36, because that is the repeating block.", feedback: "Multiplying by 36 doesn’t shift the decimal; you need a power of 10.", kind: strategy }
+    explanation: "The block has 2 digits, so multiply by $10^2 = 100$: $100x = 36.3636\\ldots$"
+    skill: repeating-decimals
+    strategy: invariant
+  - id: s2
+    card: "Subtract the original equation to eliminate the repeating part"
+    gives: eq
+    needs: [mult]
+    prompt: "You have $100x = 36.3636\\ldots$ and $x = 0.3636\\ldots$ Subtract the second equation from the first. Write the resulting equation."
+    response: { type: equation, answer: "99x = 36", vars: [x] }
+    hints:
+      - "The repeating tails are identical, so they cancel."
+      - "On the left: $100x - x$."
+    mistakes:
+      - { answer: "100x = 36", kind: algebra, feedback: "Subtract $x$ on the left side too: $100x - x$." }
+    explanation: "$100x - x = 36.3636\\ldots - 0.3636\\ldots$, so $99x = 36$."
+    skill: repeating-decimals
+  - id: s3
+    card: "Solve for x as a fraction"
+    gives: frac
+    needs: [eq]
+    prompt: "Solve for $x$. Write it as a fraction (it doesn’t need to be simplified yet)."
+    hints:
+      - "Divide both sides by the coefficient of $x$."
+    response: { type: number, answer: "36/99", form: exact }
+    explanation: "$x = \\dfrac{36}{99}$."
+    skill: two-step-equations
+pathways:
+  - id: A
+    name: "Multiply and subtract"
+    steps: [s1, s2, s3]
+distractors:
+  - id: d1
+    card: "Multiply by 10 to move the decimal point one place"
+    why: "10x = 3.6363…, whose tail doesn’t match the tail of x, so subtracting won’t cancel the repeating part."
+  - id: d2
+    card: "Round 0.3636… to 0.36 and write it as 36/100"
+    why: "rounding changes the number. 36/100 is exactly 0.36, not 0.3636…"
+planHints:
+  - "What stays the same when you shift a repeating decimal by a whole repeating block?"
+final:
+  prompt: "Write $0.\\overline{36}$ as a fraction in simplest form."
+  response: { type: number, answer: "4/11", form: simplestFraction }
+  ecf: "frac"
+  mistakes:
+    - { answer: "9/25", kind: strategy, feedback: "9/25 = 0.36 exactly. The decimal repeats forever, so it is a slightly different number." }
+  explanation: "$\\dfrac{36}{99} = \\dfrac{36 \\div 9}{99 \\div 9} = \\dfrac{4}{11}$."
+verify:
+  prompt: "Check by dividing: what is $4 \\div 11$ to four decimal places?"
+  response: { type: number, answer: 0.3636, tol: 0.00006 }
+  explanation: "$4 \\div 11 = 0.363636\\ldots$ ✓"
+reflection: "Shifting by a full repeating block leaves the tail unchanged — an invariant that makes the infinite part disappear."
+solution: |
+  Let $x = 0.\overline{36}$. The block has 2 digits, so $100x = 36.\overline{36}$.
+
+  Subtract: $100x - x = 36$, so $99x = 36$ and $x = \dfrac{36}{99} = \dfrac{4}{11}$.
+source:
+  type: original
+  description: "Original problem written for MathPath on converting repeating decimals to fractions (CA CCSSM 8.NS.A.1)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

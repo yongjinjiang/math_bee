@@ -1,0 +1,119 @@
+id: IM1-FLE-01
+title: "Adding vs. Doubling"
+course: im1
+subject: algebra
+domain: "F-LE"
+standards: ["F-LE.A.1", "F-LE.A.2", "F-LE.A.3"]
+difficulty: 3
+statement: |
+  Two savings plans start today.
+
+  - **Plan A** starts with \$200 and adds \$50 at the end of every month.
+  - **Plan B** starts with \$25 and **doubles** at the end of every month.
+
+  After how many months will Plan B **first have more money** than Plan A?
+skills: [exponential-vs-linear]
+strategies: [organized-list, find-pattern, translate-equation]
+quantities:
+  types: "what kind of growth each plan shows"
+  A: "an expression for Plan A’s balance after n months"
+  B: "an expression for Plan B’s balance after n months"
+  table: "the two balances at months 3, 4 and 5"
+steps:
+  - id: s0
+    card: "Classify the type of growth in each plan"
+    gives: types
+    prompt: "Which description is correct?"
+    response:
+      type: choice
+      options:
+        - { text: "Plan A is linear (adds the same amount); Plan B is exponential (multiplies by the same factor).", correct: true }
+        - { text: "Both plans are linear, because both grow every month.", feedback: "Plan B’s increase gets bigger every month — that’s multiplying, not adding.", kind: strategy }
+        - { text: "Plan A is exponential and Plan B is linear.", feedback: "Which plan adds a fixed \\$50, and which multiplies by 2?", kind: strategy }
+    explanation: "A adds \\$50 each month (linear). B multiplies by 2 each month (exponential)."
+    skill: exponential-vs-linear
+  - id: s1
+    card: "Write an expression for Plan A’s balance after n months"
+    gives: A
+    needs: [types]
+    prompt: "Write an expression for Plan A’s balance after $n$ months."
+    hints:
+      - "Plan A starts at 200 and gains 50 for each month."
+    response: { type: expression, answer: "200 + 50n", vars: [n] }
+    mistakes:
+      - { answer: "200*50^n", kind: formula, feedback: "Plan A *adds* \\$50 each month; it doesn’t multiply." }
+    explanation: "$A(n) = 200 + 50n$."
+    skill: exponential-vs-linear
+    strategy: translate-equation
+  - id: s2
+    card: "Write an expression for Plan B’s balance after n months"
+    gives: B
+    needs: [types]
+    prompt: "Write an expression for Plan B’s balance after $n$ months. (Use `^` for exponents.)"
+    response: { type: expression, answer: "25 * 2^n", vars: [n] }
+    hints:
+      - "After 1 month: 25 · 2. After 2 months: 25 · 2 · 2. After n months?"
+    mistakes:
+      - { answer: "25 * 2n", kind: formula, feedback: "$25 \\cdot 2n$ grows by adding \\$50 each month. Doubling every month means multiplying by 2 again and again: $2^n$." }
+      - { answer: "25 + 2^n", kind: formula, feedback: "The \\$25 is doubled too, so it multiplies: $25 \\cdot 2^n$." }
+    explanation: "$B(n) = 25 \\cdot 2^n$."
+    skill: exponential-vs-linear
+    strategy: find-pattern
+  - id: s3
+    card: "Make a table comparing the two balances month by month"
+    gives: table
+    needs: [A, B]
+    prompt: "Use your expressions to fill in the balances (in dollars)."
+    response: { type: tuple, labels: ["A(3)", "B(3)", "A(4)", "B(4)", "A(5)", "B(5)"], answer: [350, 200, 400, 400, 450, 800] }
+    hints:
+      - "$2^3 = 8$, $2^4 = 16$, $2^5 = 32$."
+    explanation: "Month 3: A = 350, B = 200. Month 4: A = 400, B = 400. Month 5: A = 450, B = 800."
+    skill: exponential-vs-linear
+    strategy: organized-list
+pathways:
+  - id: A
+    name: "Model and tabulate"
+    steps: [s0, s1, s2, s3]
+distractors:
+  - id: d1
+    card: "Set 200 + 50n equal to 25 · 2n and solve"
+    why: "Plan B doubles every month — that is $2^n$, not $2n$."
+  - id: d2
+    card: "Find the month when Plan B reaches \\$200"
+    why: "Plan A keeps growing too, so you must compare both plans at the same month."
+planHints:
+  - "Before writing formulas, decide how each plan grows: by adding or by multiplying?"
+  - "Equations with $2^n$ are hard to solve by algebra at this level. Which strategy works well with whole-number months?"
+final:
+  prompt: "After how many months does Plan B first have more money than Plan A?"
+  response: { type: number, answer: 5, form: integer }
+  needs: [table]
+  mistakes:
+    - { answer: 4, kind: reading, feedback: "At month 4 the plans are *equal* (\\$400 each). “More than” starts later." }
+  explanation: "At month 4 the balances are equal; at month 5 Plan B (\\$800) is ahead of Plan A (\\$450). **5 months.**"
+verify:
+  prompt: "Reflect: after month 5, will Plan A ever catch up again?"
+  response:
+    type: choice
+    options:
+      - { text: "No — Plan B’s monthly increase (already \\$800 the next month) keeps growing, while Plan A always adds only \\$50.", correct: true }
+      - { text: "Yes — Plan A started with more money, so it will be ahead again eventually.", feedback: "Compare the monthly *increases*: B’s doubles every month, A’s stays at \\$50.", kind: strategy }
+      - { text: "It depends on luck.", feedback: "Both plans follow exact rules, so the future can be predicted.", kind: reading }
+  explanation: "Plan B’s increase each month equals its whole balance, which already exceeds \\$50 and keeps doubling. An increasing exponential eventually exceeds any linear function. ✓"
+reflection: "Linear growth adds the same amount; exponential growth multiplies. Exponential growth may start slowly but always wins in the long run."
+solution: |
+  $A(n) = 200 + 50n$ (linear), $B(n) = 25 \cdot 2^n$ (exponential).
+
+  | $n$ | 3 | 4 | 5 |
+  |---|---|---|---|
+  | $A(n)$ | 350 | 400 | 450 |
+  | $B(n)$ | 200 | 400 | 800 |
+
+  Plan B first has more money after **5 months**.
+source:
+  type: original
+  description: "Original problem written for MathPath comparing linear and exponential models (CA CCSSM F-LE.A.1, F-LE.A.3)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

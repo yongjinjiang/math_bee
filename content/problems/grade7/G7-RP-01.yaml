@@ -1,0 +1,156 @@
+id: G7-RP-01
+title: "Markup, Then a Sale"
+course: grade7
+subject: ratios
+domain: "7.RP"
+standards: ["7.RP.A.3"]
+difficulty: 3
+statement: |
+  A store buys a jacket for \$80. It **marks the price up by 25%**. Later the jacket goes on sale at **20% off the marked price**.
+
+  What is the sale price? Is it more than, less than, or equal to the \$80 the store paid?
+skills: [percent-change]
+strategies: [break-subproblems, simpler-example]
+quantities:
+  markup_amt: "the amount of the markup in dollars"
+  marked: "the marked price"
+  discount_amt: "the amount of the discount in dollars"
+  m_up: "the multiplier for a 25% increase"
+  m_down: "the multiplier for a 20% decrease"
+  m_total: "the combined multiplier for both changes"
+  sale: "the sale price"
+steps:
+  - id: a1
+    card: "Find the amount of the markup in dollars"
+    gives: markup_amt
+    prompt: "What is 25% of \\$80?"
+    response: { type: number, answer: 20, unit: dollars }
+    hints:
+      - "25% is one quarter."
+    explanation: "$0.25 \\times 80 = 20$ dollars."
+    skill: percent-change
+  - id: a2
+    card: "Find the marked price"
+    gives: marked
+    needs: [markup_amt]
+    prompt: "What is the marked price after the markup?"
+    hints:
+      - "A markup is added to the original price."
+    response: { type: number, answer: 100, unit: dollars }
+    ecf: "80 + markup_amt"
+    explanation: "$80 + 20 = 100$ dollars."
+    skill: percent-change
+  - id: a3
+    card: "Find the amount of the discount in dollars"
+    gives: discount_amt
+    needs: [marked]
+    prompt: "The sale takes 20% off the **marked** price. How many dollars is the discount?"
+    response: { type: number, answer: 20, unit: dollars }
+    ecf: "0.2 * marked"
+    hints:
+      - "20% of which price? Re-read the problem."
+    mistakes:
+      - { answer: 16, kind: strategy, feedback: "That is 20% of \\$80. The discount is 20% of the *marked* price." }
+    explanation: "$0.20 \\times 100 = 20$ dollars."
+    skill: percent-change
+  - id: a4
+    card: "Subtract the discount from the marked price"
+    gives: sale
+    needs: [marked, discount_amt]
+    prompt: "What is the sale price?"
+    hints:
+      - "The sale price is what remains after the discount is taken off."
+    response: { type: number, answer: 80, unit: dollars }
+    ecf: "marked - discount_amt"
+    explanation: "$100 - 20 = 80$ dollars."
+  - id: b1
+    card: "Write the multiplier for a 25% increase"
+    gives: m_up
+    prompt: "Increasing by 25% is the same as multiplying by what number?"
+    response: { type: number, answer: 1.25 }
+    hints:
+      - "You keep 100% of the price and add 25% more."
+    mistakes:
+      - { answer: 0.25, kind: formula, feedback: "Multiplying by 0.25 gives the *increase*, not the new price. The new price is 100% + 25% of the old price." }
+    explanation: "$100\\% + 25\\% = 125\\% = 1.25$."
+    skill: percent-change
+  - id: b2
+    card: "Write the multiplier for a 20% decrease"
+    gives: m_down
+    prompt: "Taking 20% off is the same as multiplying by what number?"
+    response: { type: number, answer: 0.8 }
+    hints:
+      - "After 20% off, what percent of the price remains?"
+    mistakes:
+      - { answer: 0.2, kind: formula, feedback: "0.2 gives the *discount*. What remains is 100% − 20%." }
+    explanation: "$100\\% - 20\\% = 80\\% = 0.8$."
+    skill: percent-change
+  - id: b3
+    card: "Combine the two multipliers into one"
+    gives: m_total
+    needs: [m_up, m_down]
+    prompt: "Applying one change after the other multiplies the price by both multipliers. What single number is that?"
+    hints:
+      - "Applying two changes in a row multiplies by both multipliers."
+    response: { type: number, answer: 1 }
+    ecf: "m_up * m_down"
+    mistakes:
+      - { answer: 2.05, kind: formula, feedback: "Successive changes *multiply*; they do not add." }
+      - { answer: 1.05, kind: strategy, feedback: "25% − 20% = 5% is a common trap. Multiply the multipliers instead." }
+    explanation: "$1.25 \\times 0.8 = 1$."
+    skill: percent-change
+  - id: b4
+    card: "Apply the combined multiplier to the original price"
+    gives: sale
+    needs: [m_total]
+    prompt: "What is the sale price?"
+    hints:
+      - "Multiply the original price by the combined multiplier."
+    response: { type: number, answer: 80, unit: dollars }
+    ecf: "80 * m_total"
+    explanation: "$80 \\times 1 = 80$ dollars."
+pathways:
+  - id: A
+    name: "Dollar amounts, step by step"
+    steps: [a1, a2, a3, a4]
+  - id: B
+    name: "Multipliers"
+    steps: [b1, b2, b3, b4]
+distractors:
+  - id: d1
+    card: "Combine the changes: 25% − 20% = a 5% increase"
+    why: "the 20% is taken from a bigger amount (the marked price), so you cannot just subtract the percents."
+  - id: d2
+    card: "Find 20% of the original \\$80 price"
+    why: "the sale is 20% off the *marked* price, not the original price."
+planHints:
+  - "The two percents are taken of different amounts. Which amount does each one apply to?"
+  - "You need the marked price (or the first multiplier) before you can deal with the sale."
+final:
+  prompt: "How does the sale price compare with the \\$80 the store paid?"
+  response:
+    type: choice
+    options:
+      - { text: "It is more than \\$80.", feedback: "Calculate it: the result is exactly \\$80.", kind: computation }
+      - { text: "It is less than \\$80.", feedback: "Check your calculation of the sale price.", kind: computation }
+      - { text: "It is exactly \\$80 — the same as the store paid.", correct: true }
+  needs: [sale]
+  explanation: "The sale price is \\$80, exactly the original cost: $1.25 \\times 0.8 = 1$."
+verify:
+  prompt: "Test a simpler example: start with \\$100, increase it by 25%, then take 20% off. What do you get?"
+  response: { type: number, answer: 100, unit: dollars }
+  explanation: "$100 \\to 125 \\to 125 - 25 = 100$. The two changes always cancel, because $1.25 \\times 0.8 = 1$. ✓"
+reflection: "A percent always belongs to a particular amount. Changes applied one after another multiply."
+solution: |
+  **Dollar amounts:** markup $0.25 \times 80 = 20$, so the marked price is $\$100$. Discount $0.20 \times 100 = 20$, so the sale price is $\$80$.
+
+  **Multipliers:** $80 \times 1.25 \times 0.80 = 80 \times 1 = \$80$.
+
+  The sale price **equals** the \$80 cost. (It is *not* a 5% increase.)
+source:
+  type: original
+  description: "Original problem written for MathPath on multistep percent problems (CA CCSSM 7.RP.A.3: markups and markdowns)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

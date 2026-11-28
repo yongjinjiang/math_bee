@@ -1,0 +1,108 @@
+id: G8-G-01
+title: "The Sliding Ladder"
+course: grade8
+subject: geometry
+domain: "8.G"
+standards: ["8.G.B.7"]
+difficulty: 3
+statement: |
+  A **25-foot** ladder leans against a vertical wall on level ground. Its foot is **7 feet** from the base of the wall.
+
+  The foot of the ladder then slides **8 feet farther** away from the wall. How far **down** the wall does the top of the ladder slide?
+diagram: ladder
+skills: [pythagorean-theorem, square-roots]
+strategies: [draw-diagram, invariant, verify-substitution]
+quantities:
+  hyp: "which side of the right triangle is the hypotenuse"
+  h1: "the starting height of the top of the ladder"
+  base2: "the new distance from the wall to the foot of the ladder"
+  h2: "the new height of the top of the ladder"
+steps:
+  - id: s0
+    card: "Identify the right triangle and its hypotenuse"
+    gives: hyp
+    prompt: "The wall, the ground and the ladder form a right triangle. Which side is the hypotenuse?"
+    response:
+      type: choice
+      options:
+        - { text: "The ladder — it is opposite the right angle where the wall meets the ground.", correct: true }
+        - { text: "The wall — it is the vertical side.", feedback: "The hypotenuse is the side *opposite* the right angle. Where is the right angle?", kind: formula }
+        - { text: "The ground distance — it is the side that changes.", feedback: "The hypotenuse is opposite the right angle, and it is the longest side.", kind: formula }
+    explanation: "The right angle is where the wall meets the ground, so the ladder (25 ft) is the hypotenuse — and its length never changes."
+    skill: pythagorean-theorem
+    strategy: invariant
+  - id: s1
+    card: "Find the starting height of the top of the ladder"
+    gives: h1
+    needs: [hyp]
+    prompt: "How high up the wall does the ladder reach at first, in feet?"
+    response: { type: number, answer: 24, unit: ft }
+    hints:
+      - "Use $a^2 + b^2 = c^2$ with $c = 25$ and one leg 7."
+      - "A leg is $\\sqrt{c^2 - b^2}$."
+    mistakes:
+      - { answer: "sqrt(674)", kind: formula, feedback: "You added the squares. The ladder is the hypotenuse, so subtract: $25^2 - 7^2$." }
+      - { answer: 18, kind: formula, feedback: "Side lengths don’t subtract directly. Use the Pythagorean Theorem." }
+    explanation: "$h_1 = \\sqrt{25^2 - 7^2} = \\sqrt{625 - 49} = \\sqrt{576} = 24$ ft."
+    skill: pythagorean-theorem
+  - id: s2
+    card: "Find the new distance from the wall to the foot of the ladder"
+    gives: base2
+    prompt: "After sliding, how far is the foot of the ladder from the wall?"
+    hints:
+      - "The foot was 7 ft away and moved farther out."
+    response: { type: number, answer: 15, unit: ft }
+    explanation: "$7 + 8 = 15$ ft."
+  - id: s3
+    card: "Find the new height of the top of the ladder"
+    gives: h2
+    needs: [hyp, base2]
+    prompt: "How high up the wall does the ladder reach **after** sliding?"
+    response: { type: number, answer: 20, unit: ft }
+    ecf: "sqrt(625 - base2^2)"
+    hints:
+      - "The ladder is still 25 ft long — that is the invariant."
+    mistakes:
+      - { answer: 16, kind: strategy, feedback: "The top does not drop by the same 8 ft the foot moved. Use the Pythagorean Theorem with the new base." }
+    explanation: "$h_2 = \\sqrt{25^2 - 15^2} = \\sqrt{625 - 225} = \\sqrt{400} = 20$ ft."
+    skill: pythagorean-theorem
+pathways:
+  - id: A
+    name: "Compare the two right triangles"
+    steps: [s0, s1, s2, s3]
+distractors:
+  - id: d1
+    card: "Assume the top slides down 8 feet, the same distance the foot moved"
+    why: "the ladder’s length stays the same, but the two legs do not change by equal amounts."
+  - id: d2
+    card: "Add the squares of 25 and 7"
+    why: "the ladder is the hypotenuse; to find a leg, *subtract* the square of the other leg from the square of the hypotenuse."
+planHints:
+  - "What stays the same as the ladder slides? What changes?"
+  - "There are two right triangles: before and after. What do you need from each?"
+final:
+  prompt: "How far down the wall does the top of the ladder slide, in feet?"
+  response: { type: number, answer: 4, unit: ft }
+  ecf: "h1 - h2"
+  mistakes:
+    - { answer: 8, kind: strategy, feedback: "The top does not move the same distance as the foot. Compare the two heights." }
+  explanation: "The top slides $24 - 20 = 4$ ft down."
+verify:
+  prompt: "Check the new position with the Pythagorean Theorem: what is $15^2 + 20^2$?"
+  response: { type: number, answer: 625 }
+  explanation: "$225 + 400 = 625 = 25^2$, so a 25-ft ladder fits exactly. ✓"
+reflection: "Look for invariants: here the ladder’s length links two different right triangles."
+solution: |
+  The ladder (25 ft) is the hypotenuse in both positions.
+
+  - Before: height $= \sqrt{25^2 - 7^2} = \sqrt{576} = 24$ ft.
+  - After: foot is $7 + 8 = 15$ ft out; height $= \sqrt{25^2 - 15^2} = \sqrt{400} = 20$ ft.
+
+  The top slides down $24 - 20 = 4$ ft — much less than the 8 ft the foot moved.
+source:
+  type: original
+  description: "Original problem written for MathPath on applying the Pythagorean Theorem (CA CCSSM 8.G.B.7). The sliding-ladder situation is a classic context."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

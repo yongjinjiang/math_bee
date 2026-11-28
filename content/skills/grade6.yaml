@@ -1,0 +1,202 @@
+# Skill Bank — Grade 6. Original explanations written for MathPath, aligned to CA CCSSM.
+# LaTeX inside block scalars (|) uses a single backslash.
+
+skills:
+  - id: equivalent-fractions
+    name: "Equivalent fractions and simplest form"
+    course: grade6
+    domain: "6.NS"
+    standards: ["4.NF.A.1", "6.NS.B.4"]
+    summary: "Multiplying or dividing the numerator and denominator by the same number gives an equal fraction."
+    explanation: |
+      $\dfrac{a}{b} = \dfrac{a \times k}{b \times k}$ for any non-zero $k$. A fraction is in **simplest form** when the numerator and denominator have no common factor other than 1 — divide both by their greatest common factor (GCF) to get there.
+    formulas:
+      - '$\dfrac{a}{b} = \dfrac{a \div g}{b \div g}$ where $g = \gcd(a, b)$'
+    whenToUse:
+      - "Reporting a probability or ratio in simplest form."
+      - "Comparing fractions or checking whether two fractions are equal."
+    examples:
+      - problem: "Write $\\dfrac{36}{99}$ in simplest form."
+        solution: |
+          $\gcd(36, 99) = 9$. Divide both: $\dfrac{36 \div 9}{99 \div 9} = \dfrac{4}{11}$.
+    mistakes:
+      - "Dividing the numerator and denominator by different numbers."
+      - "Stopping too early: $\\tfrac{36}{99} = \\tfrac{12}{33}$ is equivalent but not simplest."
+      - "Adding or subtracting the same number from the top and bottom — this does *not* give an equivalent fraction."
+    prerequisites: []
+    strategies: [simpler-example]
+
+  - id: gcf-lcm
+    name: "Greatest common factor and least common multiple"
+    course: grade6
+    domain: "6.NS"
+    standards: ["6.NS.B.4"]
+    summary: "The GCF is the largest number dividing both numbers; the LCM is the smallest number both divide into."
+    explanation: |
+      **Factors** divide a number exactly; **multiples** are what you get when you multiply it by $1, 2, 3, \dots$
+
+      - The **greatest common factor** $\gcd(a,b)$ answers “*split into the greatest number of identical groups*” questions.
+      - The **least common multiple** $\operatorname{lcm}(a,b)$ answers “*when do two cycles line up again*” questions.
+
+      Using prime factorizations: the GCF takes each common prime with the **smaller** exponent; the LCM takes every prime with the **larger** exponent.
+    formulas:
+      - '$48 = 2^4 \cdot 3,\ 36 = 2^2 \cdot 3^2 \Rightarrow \gcd = 2^2 \cdot 3 = 12,\ \operatorname{lcm} = 2^4 \cdot 3^2 = 144$'
+      - '$\gcd(a,b) \times \operatorname{lcm}(a,b) = a \times b$'
+    whenToUse:
+      - "Making identical groups or kits with nothing left over → GCF."
+      - "Buying packages so the counts match, or events repeating on a cycle → LCM."
+    examples:
+      - problem: "Hot dogs come in packs of 10 and buns in packs of 8. What is the fewest hot dogs you can buy to have exactly one bun for each?"
+        solution: |
+          We need a common multiple of 10 and 8. Multiples of 10: 10, 20, 30, **40**. 40 is also a multiple of 8. So 40 hot dogs (4 packs) and 40 buns (5 packs).
+    mistakes:
+      - "Using the LCM when the question needs the GCF (or the reverse). Ask: am I *splitting up* (GCF) or *building up* (LCM)?"
+      - "Answering with the GCF when the question asks how many items are in each group."
+      - "Missing a factor when listing factors — list them in pairs."
+    prerequisites: [prime-factorization]
+    strategies: [organized-list, known-unknown]
+
+  - id: prime-factorization
+    name: "Prime factorization"
+    course: grade6
+    domain: "6.NS"
+    standards: ["6.NS.B.4"]
+    summary: "Write a whole number as a product of prime numbers."
+    explanation: |
+      A **prime** has exactly two factors, 1 and itself (2, 3, 5, 7, 11, …). Every whole number greater than 1 can be written as a product of primes in exactly one way (apart from order). Build a **factor tree**: split the number into any two factors, and keep splitting until every branch ends in a prime.
+    formulas:
+      - '$48 = 6 \times 8 = (2 \cdot 3)(2 \cdot 2 \cdot 2) = 2^4 \cdot 3$'
+    whenToUse:
+      - "Finding the GCF or LCM of larger numbers."
+      - "Simplifying fractions and square roots."
+    examples:
+      - problem: "Find the prime factorization of 36."
+        solution: |
+          $36 = 4 \times 9 = (2 \times 2)(3 \times 3) = 2^2 \cdot 3^2$.
+    mistakes:
+      - "Leaving a composite number such as 4 or 9 in the final answer."
+      - "Thinking 1 is prime. It is not — it has only one factor."
+    prerequisites: []
+    strategies: [break-subproblems]
+
+  - id: ratio-tape-diagram
+    name: "Ratio reasoning with tape diagrams"
+    course: grade6
+    domain: "6.RP"
+    standards: ["6.RP.A.1", "6.RP.A.3"]
+    summary: "Represent each part of a ratio as equal-sized boxes to find unknown amounts."
+    explanation: |
+      In a ratio $a:b$, think of each quantity as made of **equal parts**: $a$ parts of one and $b$ parts of the other. If you can find the value of **one part**, you can find everything — the totals, the difference, each quantity.
+
+      Useful facts: total $= (a+b)$ parts; difference $= |a-b|$ parts.
+    formulas:
+      - 'value of one part $= \dfrac{\text{known amount}}{\text{number of parts it represents}}$'
+    whenToUse:
+      - "A ratio is given together with a total, a difference, or one of the quantities."
+    examples:
+      - problem: "Red and blue marbles are in the ratio 4:7. There are 21 more blue than red. How many red marbles?"
+        solution: |
+          The difference is $7 - 4 = 3$ parts, which equals 21 marbles, so 1 part $= 7$. Red $= 4 \times 7 = 28$.
+    mistakes:
+      - "Dividing the difference (or total) by the wrong number of parts."
+      - "Adding the same number to both parts of a ratio and expecting an equivalent ratio."
+      - "Forgetting to simplify the final ratio."
+    prerequisites: [equivalent-ratios]
+    strategies: [draw-diagram, known-unknown]
+
+  - id: equivalent-ratios
+    name: "Equivalent ratios"
+    course: grade6
+    domain: "6.RP"
+    standards: ["6.RP.A.1", "6.RP.A.3a"]
+    summary: "Multiply or divide both parts of a ratio by the same number."
+    explanation: |
+      $a:b$ and $ka:kb$ describe the same relationship. To write a ratio in **simplest form**, divide both parts by their GCF: $24:30 = 4:5$.
+    whenToUse:
+      - "Scaling recipes and mixtures."
+      - "Comparing two ratios — write them with a common part."
+    examples:
+      - problem: "Simplify the ratio 24:30."
+        solution: |
+          $\gcd(24,30)=6$, so $24:30 = 4:5$.
+    mistakes:
+      - "Adding instead of multiplying: 3:5 is *not* equivalent to 9:11."
+      - "Reversing the order of the quantities."
+    prerequisites: [equivalent-fractions]
+    strategies: [organized-list]
+
+  - id: unit-rate
+    name: "Unit rates and unit prices"
+    course: grade6
+    domain: "6.RP"
+    standards: ["6.RP.A.2", "6.RP.A.3b"]
+    summary: "Find the amount for one unit to compare rates fairly."
+    explanation: |
+      A **unit rate** is a rate per 1 unit: $\dfrac{a}{b}$ units of A per 1 unit of B. Unit prices let you compare deals of different sizes: the smaller price per item is the better buy.
+    formulas:
+      - 'unit rate $= \dfrac{\text{quantity A}}{\text{quantity B}}$'
+    whenToUse:
+      - "Comparing deals, speeds, or any two rates."
+    examples:
+      - problem: "Which is cheaper per box: 12 for \\$9.00 or 18 for \\$12.60?"
+        solution: |
+          $9.00 \div 12 = 0.75$ dollars per box; $12.60 \div 18 = 0.70$ dollars per box. The 18-pack is cheaper per box.
+    mistakes:
+      - "Dividing the wrong way (boxes per dollar instead of dollars per box) and then choosing the larger number."
+    prerequisites: [equivalent-ratios]
+    strategies: [known-unknown]
+
+  - id: area-composite
+    name: "Area of composite figures"
+    course: grade6
+    domain: "6.G"
+    standards: ["6.G.A.1"]
+    summary: "Find the area of an irregular shape by splitting it into rectangles and triangles — or by subtracting a missing piece."
+    explanation: |
+      Area is **additive**. Two approaches:
+
+      1. **Decompose (add):** cut the figure into non-overlapping rectangles/triangles and add their areas.
+      2. **Complete (subtract):** surround the figure with a simple shape and subtract the parts that are not included.
+
+      Both approaches must give the same answer — a built-in check! Missing side lengths come from differences of known lengths.
+    formulas:
+      - 'Rectangle: $A = \ell w$'
+      - 'Triangle: $A = \tfrac12 b h$'
+    whenToUse:
+      - "L-shapes, T-shapes, floor plans, gardens and any polygon that is not a basic shape."
+    examples:
+      - problem: "A rectangle 10 by 6 has a 2-by-2 square cut from one corner. What is its area?"
+        solution: |
+          Subtract: $10 \times 6 - 2 \times 2 = 60 - 4 = 56$ square units.
+    mistakes:
+      - "Using the outer lengths for a piece whose sides are shorter."
+      - "Counting an overlapping region twice."
+      - "Mixing up perimeter (distance around) and area (space inside)."
+    prerequisites: []
+    strategies: [break-subproblems, draw-diagram, auxiliary-line]
+    diagram: "L-garden"
+
+  - id: mean-and-sums
+    name: "The mean and missing values"
+    course: grade6
+    domain: "6.SP"
+    standards: ["6.SP.A.3", "6.SP.B.5c"]
+    summary: "Mean × count = sum. Use it to find a missing data value or a value needed to reach a target mean."
+    explanation: |
+      The **mean** is the “fair share” value: $\text{mean} = \dfrac{\text{sum}}{\text{count}}$. Rearranged: $\text{sum} = \text{mean} \times \text{count}$.
+
+      To find a missing value: find the sum the mean requires, then subtract the sum of the values you know.
+    formulas:
+      - '$\bar{x} = \dfrac{x_1 + x_2 + \cdots + x_n}{n}$'
+      - '$\text{missing value} = \bar{x} \cdot n - (\text{sum of known values})$'
+    whenToUse:
+      - "“What score do I need to get an average of …?”"
+    examples:
+      - problem: "Three numbers have a mean of 10. Two of them are 7 and 8. What is the third?"
+        solution: |
+          Required sum $= 3 \times 10 = 30$. Known sum $= 15$. Third number $= 30 - 15 = 15$.
+    mistakes:
+      - "Averaging the old mean with the new value — the mean is not the average of averages unless the groups are the same size."
+      - "Using the wrong count after adding a new value."
+    prerequisites: []
+    strategies: [work-backward, known-unknown]

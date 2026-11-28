@@ -1,0 +1,131 @@
+id: G7-EE-02
+title: "Where Did Ana’s Money Go?"
+course: grade7
+subject: algebra
+domain: "7.EE"
+standards: ["7.EE.B.4a", "7.EE.B.3"]
+difficulty: 3
+statement: |
+  Ana spent **half** of her money on a book. Then she spent **\$6** on lunch. Then she spent **half of what was left** on a movie ticket. She had **\$9** left.
+
+  How much money did Ana start with, and how much did the book cost?
+skills: [two-step-equations]
+strategies: [work-backward, translate-equation, verify-substitution]
+quantities:
+  before_ticket: "how much Ana had just before the movie ticket"
+  before_lunch: "how much Ana had just before lunch"
+  start: "how much Ana started with"
+  expr_lunch: "an expression for the money left after the book and lunch"
+  equation: "an equation for the money left at the end"
+steps:
+  - id: a1
+    card: "Undo the movie ticket: find what Ana had before it"
+    gives: before_ticket
+    prompt: "After spending half on the ticket she had \\$9 left. How much did she have just **before** buying the ticket?"
+    response: { type: number, answer: 18, unit: dollars }
+    hints:
+      - "If she spent half, the \\$9 she kept is the other half."
+    mistakes:
+      - { answer: 4.5, kind: strategy, feedback: "You halved \\$9. To *undo* spending half, double what was left." }
+    explanation: "$9$ is half of what she had, so she had $2 \\times 9 = 18$ dollars."
+    strategy: work-backward
+  - id: a2
+    card: "Undo lunch: find what Ana had before it"
+    gives: before_lunch
+    needs: [before_ticket]
+    prompt: "How much did Ana have just **before** lunch?"
+    hints:
+      - "Lunch took money away. To undo it, do the opposite."
+    response: { type: number, answer: 24, unit: dollars }
+    ecf: "before_ticket + 6"
+    mistakes:
+      - { answer: 12, kind: strategy, feedback: "Lunch *removed* \\$6, so undo it by adding \\$6." }
+    explanation: "$18 + 6 = 24$ dollars."
+    strategy: work-backward
+  - id: a3
+    card: "Undo the book: find what Ana started with"
+    gives: start
+    needs: [before_lunch]
+    prompt: "How much did Ana start with?"
+    hints:
+      - "Before the book, Ana had twice what was left after buying it."
+    response: { type: number, answer: 48, unit: dollars }
+    ecf: "2 * before_lunch"
+    mistakes:
+      - { answer: 12, kind: strategy, feedback: "She spent *half* on the book, so before the book she had twice as much." }
+    explanation: "$2 \\times 24 = 48$ dollars."
+    strategy: work-backward
+  - id: b1
+    card: "Let x be the starting amount and write an expression for the money left after the book and lunch"
+    gives: expr_lunch
+    prompt: "If Ana started with $x$ dollars, write an expression for the money she had after buying the book and lunch."
+    response: { type: expression, answer: "x/2 - 6", vars: [x] }
+    hints:
+      - "After the book she had half of $x$. Then lunch took \\$6."
+    mistakes:
+      - { answer: "(x - 6)/2", kind: algebra, feedback: "Order matters: she bought the book *first*, then lunch." }
+    explanation: "After the book: $\\tfrac{x}{2}$. After lunch: $\\tfrac{x}{2} - 6$."
+    skill: two-step-equations
+    strategy: translate-equation
+  - id: b2
+    card: "Write an equation for the money left at the end"
+    gives: equation
+    needs: [expr_lunch]
+    prompt: "She spent half of the rest on a ticket and had \\$9 left. Write an equation in $x$."
+    response: { type: equation, answer: "(x/2 - 6)/2 = 9", vars: [x] }
+    hints:
+      - "Half of the amount after lunch is what remains."
+    explanation: "$\\dfrac{\\frac{x}{2} - 6}{2} = 9$."
+    skill: two-step-equations
+    strategy: translate-equation
+  - id: b3
+    card: "Solve the equation"
+    gives: start
+    needs: [equation]
+    prompt: "Solve for $x$. How much did Ana start with?"
+    response: { type: number, answer: 48, unit: dollars }
+    hints:
+      - "Multiply both sides by 2 first, then add 6, then multiply by 2."
+    explanation: "$\\tfrac{x}{2} - 6 = 18 \\Rightarrow \\tfrac{x}{2} = 24 \\Rightarrow x = 48$."
+    skill: two-step-equations
+pathways:
+  - id: A
+    name: "Work backward"
+    steps: [a1, a2, a3]
+  - id: B
+    name: "Write and solve an equation"
+    steps: [b1, b2, b3]
+distractors:
+  - id: d1
+    card: "Start from \\$9 and undo the book first"
+    why: "working backward means undoing the *last* action first — the movie ticket."
+  - id: d2
+    card: "Halve \\$9 to undo the movie ticket"
+    why: "Ana kept half, so \\$9 is half of what she had. Undo halving by doubling."
+planHints:
+  - "You know the *end* of the story. Which strategy uses that?"
+  - "Whichever method you choose, keep the events in the correct order."
+final:
+  prompt: "You found Ana’s starting amount. Now answer the last part: how much did the book cost?"
+  response: { type: number, answer: 24, unit: dollars }
+  ecf: "start / 2"
+  needs: [start]
+  explanation: "The book cost half of \\$48, which is **\\$24**. Ana started with **\\$48**."
+verify:
+  prompt: "Check by going forward: start with \\$48, spend half, spend \\$6, then spend half of the rest. How much is left?"
+  response: { type: number, answer: 9, unit: dollars }
+  explanation: "$48 \\to 24 \\to 18 \\to 9$. ✓"
+reflection: "Working backward and solving an equation are the same idea: undo the operations in reverse order."
+solution: |
+  **Work backward:** \$9 was half of \$18 (before the ticket); add back lunch: \$24; that was half of the start: \$48.
+
+  **Equation:** $\dfrac{x/2 - 6}{2} = 9 \Rightarrow x/2 - 6 = 18 \Rightarrow x = 48$.
+
+  Ana started with **\$48**, and the book cost **\$24**.
+source:
+  type: original
+  description: "Original problem written for MathPath on multistep reasoning with rational numbers (CA CCSSM 7.EE.B.3, 7.EE.B.4a)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

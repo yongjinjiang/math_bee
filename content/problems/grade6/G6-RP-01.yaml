@@ -1,0 +1,136 @@
+id: G6-RP-01
+title: "New Members in the Chess Club"
+course: grade6
+subject: ratios
+domain: "6.RP"
+standards: ["6.RP.A.1", "6.RP.A.3"]
+difficulty: 2
+statement: |
+  In a chess club, the ratio of boys to girls is $3 : 5$. There are 12 more girls than boys.
+
+  Then 6 new boys join the club, and nobody leaves. What is the **new** ratio of boys to girls, in simplest form?
+diagram: club-tape
+skills: [ratio-tape-diagram, equivalent-ratios]
+strategies: [draw-diagram, known-unknown]
+quantities:
+  diff_parts: "how many parts the 12 extra girls represent"
+  part: "the number of people in one part"
+  boys: "the current number of boys"
+  girls: "the current number of girls"
+  new_boys: "the number of boys after the new members join"
+steps:
+  - id: s1
+    card: "Find how many ratio parts the difference between girls and boys represents"
+    gives: diff_parts
+    prompt: "In the ratio $3 : 5$, how many more **parts** do the girls have than the boys?"
+    response: { type: number, answer: 2 }
+    hints:
+      - "Look at the tape diagram: count the girls’ boxes and the boys’ boxes."
+      - "Subtract the boys’ parts from the girls’ parts."
+    mistakes:
+      - { answer: 8, kind: strategy, feedback: "8 is the total number of parts. The question is about the *difference* between girls and boys." }
+    explanation: "Girls have 5 parts and boys have 3 parts, so the difference is $5 - 3 = 2$ parts."
+    skill: ratio-tape-diagram
+    strategy: draw-diagram
+  - id: s2
+    card: "Find the number of people in one part"
+    gives: part
+    needs: [diff_parts]
+    prompt: "The difference between girls and boys is 12 people, and it matches the parts you just found. How many people are in **one** part?"
+    response: { type: number, answer: 6 }
+    ecf: "12 / diff_parts"
+    hints:
+      - "Those parts together stand for the 12 extra girls."
+      - "Share the 12 equally among the parts of the difference."
+    mistakes:
+      - { answer: 1.5, kind: strategy, feedback: "You divided 12 by all 8 parts. But 12 is the *difference*, which is only some of the parts." }
+      - { answer: 4, kind: strategy, feedback: "You divided 12 by 3 (the boys’ parts). The 12 extra girls match the *difference* in parts." }
+    explanation: "2 parts = 12 people, so one part $= 12 \\div 2 = 6$ people."
+    skill: ratio-tape-diagram
+  - id: s3
+    card: "Find the current number of boys"
+    gives: boys
+    needs: [part]
+    prompt: "How many boys are in the club **before** the new members join?"
+    response: { type: number, answer: 18 }
+    ecf: "3 * part"
+    hints:
+      - "Boys make up 3 parts."
+    explanation: "Boys $= 3 \\times 6 = 18$."
+    skill: ratio-tape-diagram
+  - id: s4
+    card: "Find the current number of girls using the ratio"
+    gives: girls
+    needs: [part]
+    prompt: "How many girls are in the club?"
+    response: { type: number, answer: 30 }
+    ecf: "5 * part"
+    hints:
+      - "Girls make up 5 parts."
+    explanation: "Girls $= 5 \\times 6 = 30$."
+    skill: ratio-tape-diagram
+  - id: s4b
+    card: "Find the current number of girls from the number of boys"
+    gives: girls
+    needs: [boys]
+    prompt: "Use the number of boys and the fact that there are 12 more girls. How many girls are in the club?"
+    response: { type: number, answer: 30 }
+    ecf: "boys + 12"
+    hints:
+      - "There are 12 more girls than boys."
+    explanation: "Girls $= 18 + 12 = 30$."
+    skill: ratio-tape-diagram
+  - id: s5
+    card: "Account for the new members"
+    gives: new_boys
+    needs: [boys]
+    prompt: "6 new boys join. How many boys are there now?"
+    response: { type: number, answer: 24 }
+    ecf: "boys + 6"
+    hints:
+      - "Only the number of boys changes."
+    explanation: "New number of boys $= 18 + 6 = 24$; the girls stay at 30."
+pathways:
+  - id: A
+    name: "Find girls from the ratio"
+    steps: [s1, s2, s3, s4, s5]
+  - id: B
+    name: "Find girls from the difference"
+    steps: [s1, s2, s3, s4b, s5]
+distractors:
+  - id: d1
+    card: "Divide 12 by the total number of parts (8)"
+    why: "the 12 extra girls match the *difference* between the parts (5 − 3), not all 8 parts."
+  - id: d2
+    card: "Add 6 to both parts of the ratio 3 : 5"
+    why: "the parts of a ratio are not head counts, and only boys joined. Work with actual numbers of people."
+planHints:
+  - "The ratio and the “12 more girls” have to be used together. What do they tell you about one part?"
+  - "You cannot count boys or girls until you know how many people one part stands for."
+final:
+  prompt: "What is the new ratio of boys to girls, in simplest form?"
+  response: { type: ratio, answer: [4, 5], simplest: true }
+  needs: [new_boys, girls]
+  mistakes:
+    - { answer: "5:4", kind: reading, feedback: "The question asks for boys to girls — boys first." }
+  explanation: "New ratio $= 24 : 30$. Divide both parts by their GCF, 6: $24 : 30 = 4 : 5$."
+verify:
+  prompt: "Check your answer: if the club has 4 boys for every 5 girls and there are 30 girls, how many boys should there be?"
+  response: { type: number, answer: 24 }
+  explanation: "$30 \\div 5 = 6$ groups, and $6 \\times 4 = 24$ boys — exactly the number we found. ✓"
+reflection: "Ratios compare *parts*. Once you know the size of one part, every other quantity follows."
+solution: |
+  **Plan:** use the difference in parts to find the value of one part, then find the people, then add the new boys.
+
+  1. Difference in parts: $5 - 3 = 2$ parts.
+  2. $2$ parts $= 12$ people, so $1$ part $= 6$ people.
+  3. Boys $= 3 \times 6 = 18$; girls $= 5 \times 6 = 30$ (or $18 + 12 = 30$).
+  4. After 6 boys join: $18 + 6 = 24$ boys.
+  5. New ratio: $24 : 30 = 4 : 5$.
+source:
+  type: original
+  description: "Original problem written for MathPath, modeled on the tape-diagram ratio problems described in CA CCSSM 6.RP.A.3."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

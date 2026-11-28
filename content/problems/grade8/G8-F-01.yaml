@@ -1,0 +1,119 @@
+id: G8-F-01
+title: "When Will the Plant Reach 35 cm?"
+course: grade8
+subject: algebra
+domain: "8.F"
+standards: ["8.F.B.4"]
+difficulty: 3
+statement: |
+  A plant grows at a constant rate. It is **7 cm** tall at the end of week 2 and **13 cm** tall at the end of week 5.
+
+  If it keeps growing at this rate, at the end of which week will it be **35 cm** tall?
+skills: [slope-rate-of-change, linear-function-model]
+strategies: [translate-equation, find-pattern, verify-substitution]
+quantities:
+  rate: "the growth rate in cm per week"
+  b: "the plant’s height at week 0"
+  rule: "a function rule for the height"
+  more: "how much more the plant must grow after week 5"
+  extra_weeks: "how many more weeks that growth takes"
+steps:
+  - id: s1
+    card: "Find the growth rate from the two measurements"
+    gives: rate
+    prompt: "How many centimeters does the plant grow per week?"
+    response: { type: number, answer: 2, unit: "cm per week" }
+    hints:
+      - "Rate = (change in height) ÷ (change in weeks)."
+    mistakes:
+      - { answer: 0.5, kind: formula, feedback: "You divided weeks by centimeters. The rate is centimeters *per* week." }
+      - { answer: 6, kind: formula, feedback: "6 cm is the growth over 3 weeks. How much is that per week?" }
+      - { answer: 2.6, kind: strategy, feedback: "13 ÷ 5 assumes the plant started at 0 cm. Use the change between the two measurements." }
+    explanation: "$\\dfrac{13 - 7}{5 - 2} = \\dfrac{6}{3} = 2$ cm per week."
+    skill: slope-rate-of-change
+  - id: a2
+    card: "Find the initial height (week 0)"
+    gives: b
+    needs: [rate]
+    prompt: "How tall was the plant at week 0?"
+    response: { type: number, answer: 3, unit: cm }
+    ecf: "7 - 2 * rate"
+    hints:
+      - "Go back 2 weeks from the week-2 measurement."
+    explanation: "$7 - 2 \\times 2 = 3$ cm."
+    skill: linear-function-model
+  - id: a3
+    card: "Write a function rule for the height after w weeks"
+    gives: rule
+    needs: [rate, b]
+    prompt: "Write an equation for the height $h$ (cm) after $w$ weeks, in the form $h = \\ldots$"
+    hints:
+      - "A linear rule has the form $h = (\\text{rate}) \\cdot w + (\\text{initial height})$."
+    response: { type: equation, answer: "h = 2w + 3", vars: [h, w], solvedFor: h }
+    mistakes:
+      - { answer: "h = 3w + 2", kind: formula, feedback: "The rate multiplies the number of weeks; the initial value is added." }
+    explanation: "$h = 2w + 3$."
+    skill: linear-function-model
+    strategy: translate-equation
+  - id: b2
+    card: "Find how much more the plant must grow after week 5"
+    gives: more
+    prompt: "From its height at week 5, how many more centimeters must it grow to reach 35 cm?"
+    hints:
+      - "Compare the target height with the height at week 5."
+    response: { type: number, answer: 22, unit: cm }
+    explanation: "$35 - 13 = 22$ cm."
+  - id: b3
+    card: "Find how many more weeks that growth takes"
+    gives: extra_weeks
+    needs: [rate, more]
+    prompt: "How many more weeks does that take?"
+    hints:
+      - "Each week adds the growth rate."
+    response: { type: number, answer: 11 }
+    ecf: "more / rate"
+    explanation: "$22 \\div 2 = 11$ weeks."
+pathways:
+  - id: A
+    name: "Write the function rule"
+    steps: [s1, a2, a3]
+  - id: B
+    name: "Count forward from week 5"
+    steps: [s1, b2, b3]
+distractors:
+  - id: d1
+    card: "Divide 35 by the growth rate"
+    why: "that assumes the plant started at 0 cm, but it was already 3 cm tall at week 0."
+  - id: d2
+    card: "Divide 13 by 5 to get the growth rate"
+    why: "13 ÷ 5 is the average rate only if the plant started at 0 cm. Use the *change* between the two measurements."
+planHints:
+  - "Any linear model starts with the rate of change. Where can you find it?"
+  - "Once you know the rate, you can either build the full rule or count forward from a known point."
+final:
+  prompt: "At the end of which week will the plant be 35 cm tall?"
+  response: { type: number, answer: 16, form: integer }
+  ecf: ["(35 - b) / rate", "5 + extra_weeks"]
+  needs: [rule, extra_weeks]
+  mistakes:
+    - { answer: 11, kind: reading, feedback: "11 is how many weeks *after week 5*. Which week number is that?" }
+    - { answer: 17.5, kind: strategy, feedback: "35 ÷ 2 ignores the plant’s starting height." }
+  explanation: "$2w + 3 = 35 \\Rightarrow w = 16$ (or $5 + 11 = 16$). **Week 16.**"
+verify:
+  prompt: "Check: starting from 13 cm at week 5 and growing 2 cm per week, how tall is the plant at the end of week 16?"
+  response: { type: number, answer: 35, unit: cm }
+  explanation: "$13 + 2 \\times 11 = 35$ cm ✓. Also $h = 2(16) + 3 = 35$ ✓."
+reflection: "A linear relationship is fully described by its rate of change plus one known point."
+solution: |
+  Rate: $\dfrac{13 - 7}{5 - 2} = 2$ cm/week. Initial value: $7 - 2(2) = 3$ cm, so $h = 2w + 3$.
+
+  Solve $2w + 3 = 35$: $2w = 32$, $w = 16$.
+
+  *Or* count forward: $35 - 13 = 22$ cm more, $22 \div 2 = 11$ weeks after week 5 → **week 16**.
+source:
+  type: original
+  description: "Original problem written for MathPath on constructing linear function models (CA CCSSM 8.F.B.4)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

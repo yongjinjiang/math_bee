@@ -1,0 +1,116 @@
+id: IM1-CED-01
+title: "Three Consecutive Odd Integers"
+course: im1
+subject: logic
+domain: "A-CED"
+standards: ["A-CED.A.1", "A-REI.B.3"]
+difficulty: 2
+statement: |
+  The sum of three **consecutive odd integers** is 183. What is the **largest** of the three integers?
+skills: [writing-linear-equations, solving-linear-equations]
+strategies: [translate-equation, use-symmetry, verify-substitution]
+quantities:
+  exprs: "expressions for the three integers"
+  eq: "an equation for the sum"
+  smallest: "the smallest integer"
+  balance: "why the middle integer is the average"
+  middle: "the middle integer"
+steps:
+  - id: a1
+    card: "Choose a variable and express all three integers with it"
+    gives: exprs
+    prompt: "Let $n$ be the smallest of the three integers. How should you write all three?"
+    response:
+      type: choice
+      options:
+        - { text: "n, n + 2, n + 4", correct: true }
+        - { text: "n, n + 1, n + 2", feedback: "Those are consecutive integers. If $n$ is odd, $n + 1$ is even.", kind: formula }
+        - { text: "n, 2n, 3n", feedback: "Consecutive numbers differ by a fixed amount; they are not multiples.", kind: formula }
+    explanation: "Consecutive odd integers differ by 2: $n$, $n+2$, $n+4$."
+    skill: writing-linear-equations
+  - id: a2
+    card: "Write an equation for the sum"
+    gives: eq
+    needs: [exprs]
+    prompt: "Write an equation in $n$ that says the sum is 183."
+    hints:
+      - "Add the three expressions and set the sum equal to the given total."
+    response: { type: equation, answer: "n + (n + 2) + (n + 4) = 183", vars: [n] }
+    explanation: "$n + (n+2) + (n+4) = 183$, i.e. $3n + 6 = 183$."
+    skill: writing-linear-equations
+    strategy: translate-equation
+  - id: a3
+    card: "Solve for the smallest integer"
+    gives: smallest
+    needs: [eq]
+    prompt: "Solve your equation. What is $n$?"
+    hints:
+      - "Combine like terms first: $n + n + n$ and $2 + 4$."
+    response: { type: number, answer: 59, form: integer }
+    mistakes:
+      - { answer: 61, kind: algebra, feedback: "61 is 183 ÷ 3 — that’s the middle integer, not the smallest. Solve $3n + 6 = 183$." }
+    explanation: "$3n + 6 = 183 \\Rightarrow 3n = 177 \\Rightarrow n = 59$."
+    skill: solving-linear-equations
+  - id: b1
+    card: "Explain why the middle integer is the average of the three"
+    gives: balance
+    prompt: "Why is the middle integer equal to the average of the three?"
+    response:
+      type: choice
+      options:
+        - { text: "The smallest is 2 less than the middle and the largest is 2 more, so they balance out.", correct: true }
+        - { text: "Because the middle number is always odd.", feedback: "All three are odd. The reason is about how they are spaced.", kind: strategy }
+        - { text: "It isn’t — you must always use algebra.", feedback: "Evenly spaced numbers balance around the middle one.", kind: strategy }
+    explanation: "$(m-2) + m + (m+2) = 3m$, so the average is exactly $m$."
+    strategy: use-symmetry
+  - id: b2
+    card: "Divide the sum by 3 to find the middle integer"
+    gives: middle
+    needs: [balance]
+    prompt: "What is the middle integer?"
+    hints:
+      - "The average of three numbers is their sum divided by 3."
+    response: { type: number, answer: 61, form: integer }
+    explanation: "$183 \\div 3 = 61$."
+    strategy: use-symmetry
+pathways:
+  - id: A
+    name: "Algebra with the smallest integer"
+    steps: [a1, a2, a3]
+  - id: B
+    name: "Balance around the middle"
+    steps: [b1, b2]
+distractors:
+  - id: d1
+    card: "Write the integers as n, n + 1, n + 2"
+    why: "consecutive *odd* integers differ by 2, not 1."
+  - id: d2
+    card: "Divide 183 by 2"
+    why: "there are three integers, and dividing by 2 doesn’t correspond to anything in the problem."
+planHints:
+  - "Name the unknowns first. How far apart are consecutive odd integers?"
+  - "There are two good methods: algebra, or using the balance of evenly spaced numbers."
+final:
+  prompt: "What is the largest of the three integers?"
+  response: { type: number, answer: 63, form: integer }
+  ecf: ["smallest + 4", "middle + 2"]
+  mistakes:
+    - { answer: 59, kind: reading, feedback: "That is the *smallest* integer. The question asks for the largest." }
+    - { answer: 61, kind: reading, feedback: "That is the *middle* integer. The question asks for the largest." }
+  explanation: "The integers are 59, 61, 63. The largest is **63**."
+verify:
+  prompt: "Check: what is $59 + 61 + 63$?"
+  response: { type: number, answer: 183 }
+  explanation: "$59 + 61 + 63 = 183$ ✓, and all three are odd and consecutive."
+reflection: "Choosing *which* quantity to call the variable can make an equation simpler — choosing the middle value uses symmetry."
+solution: |
+  **Algebra:** $n + (n+2) + (n+4) = 183 \Rightarrow 3n = 177 \Rightarrow n = 59$. Largest: $59 + 4 = 63$.
+
+  **Symmetry:** the middle integer is the average, $183 \div 3 = 61$. Largest: $61 + 2 = 63$.
+source:
+  type: original
+  description: "Original problem written for MathPath on creating and solving linear equations (CA CCSSM A-CED.A.1)."
+license: "CC BY 4.0 (MathPath original content)"
+review:
+  status: auto-checked
+  notes: "Passed automated checks. Awaiting review by a mathematics teacher."

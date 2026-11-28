@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Quadrilateral ABCD on a coordinate grid with A(1,1), B(5,2), C(6,6), D(2,5)">
+  <title>Quadrilateral ABCD on a grid</title>
+  <g stroke="currentColor" opacity="0.15">
+    <path d="M30 20 V290 M70 20 V290 M110 20 V290 M150 20 V290 M190 20 V290 M230 20 V290 M270 20 V290 M30 290 H300 M30 250 H300 M30 210 H300 M30 170 H300 M30 130 H300 M30 90 H300 M30 50 H300"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.7"><line x1="30" y1="290" x2="305" y2="290"/><line x1="30" y1="290" x2="30" y2="15"/></g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="currentColor" opacity="0.7" text-anchor="middle">
+    <text x="70" y="304">1</text><text x="110" y="304">2</text><text x="150" y="304">3</text><text x="190" y="304">4</text><text x="230" y="304">5</text><text x="270" y="304">6</text>
+    <text x="20" y="254">1</text><text x="20" y="214">2</text><text x="20" y="174">3</text><text x="20" y="134">4</text><text x="20" y="94">5</text><text x="20" y="54">6</text>
+  </g>
+  <polygon points="70,250 230,210 270,50 110,90" fill="rgba(139,92,246,0.18)" stroke="#8b5cf6" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#8b5cf6"><circle cx="70" cy="250" r="4"/><circle cx="230" cy="210" r="4"/><circle cx="270" cy="50" r="4"/><circle cx="110" cy="90" r="4"/></g>
+  <g font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="currentColor">
+    <text x="52" y="268">A</text><text x="238" y="230">B</text><text x="278" y="46">C</text><text x="92" y="84">D</text>
+  </g>
+</svg>

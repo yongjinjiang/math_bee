@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" role="img" aria-label="Tape diagram: boys 3 equal parts, girls 5 equal parts; the 2 extra girls' parts are 12 people">
+  <title>Tape diagram for boys and girls</title>
+  <g font-family="system-ui, sans-serif" font-size="14" fill="currentColor">
+    <text x="8" y="40">Boys</text><text x="8" y="90">Girls</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2" fill="rgba(59,130,246,0.18)">
+    <rect x="60" y="20" width="50" height="30"/><rect x="110" y="20" width="50" height="30"/><rect x="160" y="20" width="50" height="30"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2" fill="rgba(236,72,153,0.18)">
+    <rect x="60" y="70" width="50" height="30"/><rect x="110" y="70" width="50" height="30"/><rect x="160" y="70" width="50" height="30"/><rect x="210" y="70" width="50" height="30"/><rect x="260" y="70" width="50" height="30"/>
+  </g>
+  <path d="M212 108 q0 10 10 10 h28 q10 0 10 10 q0 -10 10 -10 h28 q10 0 10 -10" stroke="currentColor" fill="none" stroke-width="1.5"/>
+  <text x="260" y="138" font-family="system-ui, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">12 more girls</text>
+</svg>
